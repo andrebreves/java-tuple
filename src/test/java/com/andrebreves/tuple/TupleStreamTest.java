@@ -21,7 +21,9 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Spliterator;
 import java.util.TreeMap;
+import java.util.TreeSet;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.stream.Collectors;
@@ -35,73 +37,73 @@ class TupleStreamTest {
     record UserRanking(String name, int score, int rank) {}
 
     @Test
-    void with_and_flatWith() {
+    void attaching_and_flatAttaching() {
         var paired = Stream.of("a", "bb", "ccc")
-                .map(Tuple.with(String::length))
+                .map(Tuple.attaching(String::length))
                 .toList();
         assertEquals(List.of(Tuple.of("a", 1), Tuple.of("bb", 2), Tuple.of("ccc", 3)), paired);
 
         var expanded = Stream.of("a", "b", "empty")
-                .flatMap(Tuple.flatWith(s -> "empty".equals(s) ? null : Stream.of(1, 2)))
+                .flatMap(Tuple.flatAttaching(s -> "empty".equals(s) ? null : Stream.of(1, 2)))
                 .toList();
         assertEquals(List.of(
                 Tuple.of("a", 1), Tuple.of("a", 2),
                 Tuple.of("b", 1), Tuple.of("b", 2)
         ), expanded);
 
-        assertThrows(NullPointerException.class, () -> Tuple.with(null));
-        assertThrows(NullPointerException.class, () -> Tuple.flatWith(null));
+        assertThrows(NullPointerException.class, () -> Tuple.attaching(null));
+        assertThrows(NullPointerException.class, () -> Tuple.flatAttaching(null));
     }
 
     @Test
-    void extract_degrees1To8() {
-        assertEquals(List.of(Tuple.of(1)), Stream.of(1).map(Tuple.extract(x -> x)).toList());
-        assertEquals(List.of(Tuple.of(1, 2)), Stream.of(1).map(Tuple.extract(x -> x, x -> x + 1)).toList());
-        assertEquals(List.of(Tuple.of(1, 2, 3)), Stream.of(1).map(Tuple.extract(x -> x, x -> x + 1, x -> x + 2)).toList());
-        assertEquals(List.of(Tuple.of(1, 2, 3, 4)), Stream.of(1).map(Tuple.extract(x -> x, x -> x + 1, x -> x + 2, x -> x + 3)).toList());
-        assertEquals(List.of(Tuple.of(1, 2, 3, 4, 5)), Stream.of(1).map(Tuple.extract(x -> x, x -> x + 1, x -> x + 2, x -> x + 3, x -> x + 4)).toList());
-        assertEquals(List.of(Tuple.of(1, 2, 3, 4, 5, 6)), Stream.of(1).map(Tuple.extract(x -> x, x -> x + 1, x -> x + 2, x -> x + 3, x -> x + 4, x -> x + 5)).toList());
-        assertEquals(List.of(Tuple.of(1, 2, 3, 4, 5, 6, 7)), Stream.of(1).map(Tuple.extract(x -> x, x -> x + 1, x -> x + 2, x -> x + 3, x -> x + 4, x -> x + 5, x -> x + 6)).toList());
-        assertEquals(List.of(Tuple.of(1, 2, 3, 4, 5, 6, 7, 8)), Stream.of(1).map(Tuple.extract(x -> x, x -> x + 1, x -> x + 2, x -> x + 3, x -> x + 4, x -> x + 5, x -> x + 6, x -> x + 7)).toList());
+    void projecting_degrees1To8() {
+        assertEquals(List.of(Tuple.of(1)), Stream.of(1).map(Tuple.projecting(x -> x)).toList());
+        assertEquals(List.of(Tuple.of(1, 2)), Stream.of(1).map(Tuple.projecting(x -> x, x -> x + 1)).toList());
+        assertEquals(List.of(Tuple.of(1, 2, 3)), Stream.of(1).map(Tuple.projecting(x -> x, x -> x + 1, x -> x + 2)).toList());
+        assertEquals(List.of(Tuple.of(1, 2, 3, 4)), Stream.of(1).map(Tuple.projecting(x -> x, x -> x + 1, x -> x + 2, x -> x + 3)).toList());
+        assertEquals(List.of(Tuple.of(1, 2, 3, 4, 5)), Stream.of(1).map(Tuple.projecting(x -> x, x -> x + 1, x -> x + 2, x -> x + 3, x -> x + 4)).toList());
+        assertEquals(List.of(Tuple.of(1, 2, 3, 4, 5, 6)), Stream.of(1).map(Tuple.projecting(x -> x, x -> x + 1, x -> x + 2, x -> x + 3, x -> x + 4, x -> x + 5)).toList());
+        assertEquals(List.of(Tuple.of(1, 2, 3, 4, 5, 6, 7)), Stream.of(1).map(Tuple.projecting(x -> x, x -> x + 1, x -> x + 2, x -> x + 3, x -> x + 4, x -> x + 5, x -> x + 6)).toList());
+        assertEquals(List.of(Tuple.of(1, 2, 3, 4, 5, 6, 7, 8)), Stream.of(1).map(Tuple.projecting(x -> x, x -> x + 1, x -> x + 2, x -> x + 3, x -> x + 4, x -> x + 5, x -> x + 6, x -> x + 7)).toList());
     }
 
     @Test
-    void appendFrom_degrees1To7() {
+    void appending_degrees1To7() {
         var result = Stream.of(1)
                 .map(Tuple::of)
-                .map(Tuple.appendFrom(a -> a + 1))
-                .map(Tuple.appendFrom((a, b) -> b + 1))
-                .map(Tuple.appendFrom((a, b, c) -> c + 1))
-                .map(Tuple.appendFrom((a, b, c, d) -> d + 1))
-                .map(Tuple.appendFrom((a, b, c, d, e) -> e + 1))
-                .map(Tuple.appendFrom((a, b, c, d, e, f) -> f + 1))
-                .map(Tuple.appendFrom((a, b, c, d, e, f, g) -> g + 1))
+                .map(Tuple.appending(a -> a + 1))
+                .map(Tuple.appending((a, b) -> b + 1))
+                .map(Tuple.appending((a, b, c) -> c + 1))
+                .map(Tuple.appending((a, b, c, d) -> d + 1))
+                .map(Tuple.appending((a, b, c, d, e) -> e + 1))
+                .map(Tuple.appending((a, b, c, d, e, f) -> f + 1))
+                .map(Tuple.appending((a, b, c, d, e, f, g) -> g + 1))
                 .toList();
         assertEquals(List.of(Tuple.of(1, 2, 3, 4, 5, 6, 7, 8)), result);
     }
 
     @Test
-    void flatAppendFrom_degrees1To7() {
+    void flatAppending_degrees1To7() {
         var result = Stream.of(1)
                 .map(Tuple::of)
-                .flatMap(Tuple.flatAppendFrom(a -> Stream.of(a + 1)))
-                .flatMap(Tuple.flatAppendFrom((a, b) -> Stream.of(b + 1)))
-                .flatMap(Tuple.flatAppendFrom((a, b, c) -> Stream.of(c + 1)))
-                .flatMap(Tuple.flatAppendFrom((a, b, c, d) -> Stream.of(d + 1)))
-                .flatMap(Tuple.flatAppendFrom((a, b, c, d, e) -> Stream.of(e + 1)))
-                .flatMap(Tuple.flatAppendFrom((a, b, c, d, e, f) -> Stream.of(f + 1)))
-                .flatMap(Tuple.flatAppendFrom((a, b, c, d, e, f, g) -> Stream.of(g + 1)))
+                .flatMap(Tuple.flatAppending(a -> Stream.of(a + 1)))
+                .flatMap(Tuple.flatAppending((a, b) -> Stream.of(b + 1)))
+                .flatMap(Tuple.flatAppending((a, b, c) -> Stream.of(c + 1)))
+                .flatMap(Tuple.flatAppending((a, b, c, d) -> Stream.of(d + 1)))
+                .flatMap(Tuple.flatAppending((a, b, c, d, e) -> Stream.of(e + 1)))
+                .flatMap(Tuple.flatAppending((a, b, c, d, e, f) -> Stream.of(f + 1)))
+                .flatMap(Tuple.flatAppending((a, b, c, d, e, f, g) -> Stream.of(g + 1)))
                 .toList();
         assertEquals(List.of(Tuple.of(1, 2, 3, 4, 5, 6, 7, 8)), result);
 
         // null stream returned from mapper should produce empty stream
-        assertEquals(List.of(), Stream.of(Tuple.of(1)).flatMap(Tuple.flatAppendFrom(a -> null)).toList());
-        assertEquals(List.of(), Stream.of(Tuple.of(1, 2)).flatMap(Tuple.flatAppendFrom((a, b) -> null)).toList());
-        assertEquals(List.of(), Stream.of(Tuple.of(1, 2, 3)).flatMap(Tuple.flatAppendFrom((a, b, c) -> null)).toList());
-        assertEquals(List.of(), Stream.of(Tuple.of(1, 2, 3, 4)).flatMap(Tuple.flatAppendFrom((a, b, c, d) -> null)).toList());
-        assertEquals(List.of(), Stream.of(Tuple.of(1, 2, 3, 4, 5)).flatMap(Tuple.flatAppendFrom((a, b, c, d, e) -> null)).toList());
-        assertEquals(List.of(), Stream.of(Tuple.of(1, 2, 3, 4, 5, 6)).flatMap(Tuple.flatAppendFrom((a, b, c, d, e, f) -> null)).toList());
-        assertEquals(List.of(), Stream.of(Tuple.of(1, 2, 3, 4, 5, 6, 7)).flatMap(Tuple.flatAppendFrom((a, b, c, d, e, f, g) -> null)).toList());
+        assertEquals(List.of(), Stream.of(Tuple.of(1)).flatMap(Tuple.flatAppending(a -> null)).toList());
+        assertEquals(List.of(), Stream.of(Tuple.of(1, 2)).flatMap(Tuple.flatAppending((a, b) -> null)).toList());
+        assertEquals(List.of(), Stream.of(Tuple.of(1, 2, 3)).flatMap(Tuple.flatAppending((a, b, c) -> null)).toList());
+        assertEquals(List.of(), Stream.of(Tuple.of(1, 2, 3, 4)).flatMap(Tuple.flatAppending((a, b, c, d) -> null)).toList());
+        assertEquals(List.of(), Stream.of(Tuple.of(1, 2, 3, 4, 5)).flatMap(Tuple.flatAppending((a, b, c, d, e) -> null)).toList());
+        assertEquals(List.of(), Stream.of(Tuple.of(1, 2, 3, 4, 5, 6)).flatMap(Tuple.flatAppending((a, b, c, d, e, f) -> null)).toList());
+        assertEquals(List.of(), Stream.of(Tuple.of(1, 2, 3, 4, 5, 6, 7)).flatMap(Tuple.flatAppending((a, b, c, d, e, f, g) -> null)).toList());
     }
 
     @Test
@@ -230,7 +232,7 @@ class TupleStreamTest {
     }
 
     @Test
-    void collecting_oneToFourCollectors() {
+    void collecting_oneToEightCollectors() {
         var c1 = Stream.of(1, 2, 3).collect(Tuple.collecting(Collectors.counting()));
         assertEquals(Tuple.of(3L), c1);
 
@@ -254,6 +256,25 @@ class TupleStreamTest {
                 Collectors.toList()
         ));
         assertEquals(Tuple.of(3L, "a,bb,ccc", 6, List.of("a", "bb", "ccc")), c4);
+
+        var c8 = Stream.of("a", "bb").collect(Tuple.collecting(
+                Collectors.counting(),
+                Collectors.joining(),
+                Collectors.summingInt(String::length),
+                Collectors.toList(),
+                Collectors.joining("-"),
+                Collectors.averagingInt(String::length),
+                Collectors.minBy(String::compareTo),
+                Collectors.maxBy(String::compareTo)
+        ));
+        assertEquals(2L, c8.v1());
+        assertEquals("abb", c8.v2());
+        assertEquals(3, c8.v3());
+        assertEquals(List.of("a", "bb"), c8.v4());
+        assertEquals("a-bb", c8.v5());
+        assertEquals(1.5, c8.v6());
+        assertEquals("a", c8.v7().orElseThrow());
+        assertEquals("bb", c8.v8().orElseThrow());
     }
 
     @Test
@@ -265,8 +286,8 @@ class TupleStreamTest {
         );
 
         List<UserRanking> ranking = users.stream()
-                .map(Tuple.with(User::score))
-                .map(Tuple.appendFrom((user, score) -> score >= 90 ? 1 : score >= 80 ? 2 : 3))
+                .map(Tuple.attaching(User::score))
+                .map(Tuple.appending((user, score) -> score >= 90 ? 1 : score >= 80 ? 2 : 3))
                 .filter(Tuple.testing(Tuple::v3, rank -> rank <= 2))
                 .sorted(Comparator.comparing(Tuple::v2, Comparator.reverseOrder()))
                 .map(t -> t.mapV1(User::name))
@@ -281,34 +302,34 @@ class TupleStreamTest {
 
     @Test
     void failFast_onNullStreamHelperArguments() {
-        // with / flatWith / extract fail fast even on empty streams
-        assertThrows(NullPointerException.class, () -> Stream.<String>empty().map(Tuple.with(null)));
-        assertThrows(NullPointerException.class, () -> Stream.<String>empty().flatMap(Tuple.flatWith(null)));
-        assertThrows(NullPointerException.class, () -> Tuple.extract(null));
-        assertThrows(NullPointerException.class, () -> Tuple.extract(x -> x, null));
-        assertThrows(NullPointerException.class, () -> Tuple.extract(x -> x, x -> x, null));
-        assertThrows(NullPointerException.class, () -> Tuple.extract(x -> x, x -> x, x -> x, null));
-        assertThrows(NullPointerException.class, () -> Tuple.extract(x -> x, x -> x, x -> x, x -> x, null));
-        assertThrows(NullPointerException.class, () -> Tuple.extract(x -> x, x -> x, x -> x, x -> x, x -> x, null));
-        assertThrows(NullPointerException.class, () -> Tuple.extract(x -> x, x -> x, x -> x, x -> x, x -> x, x -> x, null));
-        assertThrows(NullPointerException.class, () -> Tuple.extract(x -> x, x -> x, x -> x, x -> x, x -> x, x -> x, x -> x, null));
+        // with / flatWith / projecting fail fast even on empty streams
+        assertThrows(NullPointerException.class, () -> Stream.<String>empty().map(Tuple.attaching(null)));
+        assertThrows(NullPointerException.class, () -> Stream.<String>empty().flatMap(Tuple.flatAttaching(null)));
+        assertThrows(NullPointerException.class, () -> Tuple.projecting(null));
+        assertThrows(NullPointerException.class, () -> Tuple.projecting(x -> x, null));
+        assertThrows(NullPointerException.class, () -> Tuple.projecting(x -> x, x -> x, null));
+        assertThrows(NullPointerException.class, () -> Tuple.projecting(x -> x, x -> x, x -> x, null));
+        assertThrows(NullPointerException.class, () -> Tuple.projecting(x -> x, x -> x, x -> x, x -> x, null));
+        assertThrows(NullPointerException.class, () -> Tuple.projecting(x -> x, x -> x, x -> x, x -> x, x -> x, null));
+        assertThrows(NullPointerException.class, () -> Tuple.projecting(x -> x, x -> x, x -> x, x -> x, x -> x, x -> x, null));
+        assertThrows(NullPointerException.class, () -> Tuple.projecting(x -> x, x -> x, x -> x, x -> x, x -> x, x -> x, x -> x, null));
 
-        // appendFrom / flatAppendFrom fail fast
-        assertThrows(NullPointerException.class, () -> Tuple.appendFrom((Tuple.Tuple1.ValuesFunction<String, String>) null));
-        assertThrows(NullPointerException.class, () -> Tuple.appendFrom((Tuple.Tuple2.ValuesFunction<String, String, String>) null));
-        assertThrows(NullPointerException.class, () -> Tuple.appendFrom((Tuple.Tuple3.ValuesFunction<String, String, String, String>) null));
-        assertThrows(NullPointerException.class, () -> Tuple.appendFrom((Tuple.Tuple4.ValuesFunction<String, String, String, String, String>) null));
-        assertThrows(NullPointerException.class, () -> Tuple.appendFrom((Tuple.Tuple5.ValuesFunction<String, String, String, String, String, String>) null));
-        assertThrows(NullPointerException.class, () -> Tuple.appendFrom((Tuple.Tuple6.ValuesFunction<String, String, String, String, String, String, String>) null));
-        assertThrows(NullPointerException.class, () -> Tuple.appendFrom((Tuple.Tuple7.ValuesFunction<String, String, String, String, String, String, String, String>) null));
+        // appending / flatAppending fail fast
+        assertThrows(NullPointerException.class, () -> Tuple.appending((Tuple.Tuple1.ValuesFunction<String, String>) null));
+        assertThrows(NullPointerException.class, () -> Tuple.appending((Tuple.Tuple2.ValuesFunction<String, String, String>) null));
+        assertThrows(NullPointerException.class, () -> Tuple.appending((Tuple.Tuple3.ValuesFunction<String, String, String, String>) null));
+        assertThrows(NullPointerException.class, () -> Tuple.appending((Tuple.Tuple4.ValuesFunction<String, String, String, String, String>) null));
+        assertThrows(NullPointerException.class, () -> Tuple.appending((Tuple.Tuple5.ValuesFunction<String, String, String, String, String, String>) null));
+        assertThrows(NullPointerException.class, () -> Tuple.appending((Tuple.Tuple6.ValuesFunction<String, String, String, String, String, String, String>) null));
+        assertThrows(NullPointerException.class, () -> Tuple.appending((Tuple.Tuple7.ValuesFunction<String, String, String, String, String, String, String, String>) null));
 
-        assertThrows(NullPointerException.class, () -> Tuple.flatAppendFrom((Tuple.Tuple1.ValuesFunction<String, Stream<String>>) null));
-        assertThrows(NullPointerException.class, () -> Tuple.flatAppendFrom((Tuple.Tuple2.ValuesFunction<String, String, Stream<String>>) null));
-        assertThrows(NullPointerException.class, () -> Tuple.flatAppendFrom((Tuple.Tuple3.ValuesFunction<String, String, String, Stream<String>>) null));
-        assertThrows(NullPointerException.class, () -> Tuple.flatAppendFrom((Tuple.Tuple4.ValuesFunction<String, String, String, String, Stream<String>>) null));
-        assertThrows(NullPointerException.class, () -> Tuple.flatAppendFrom((Tuple.Tuple5.ValuesFunction<String, String, String, String, String, Stream<String>>) null));
-        assertThrows(NullPointerException.class, () -> Tuple.flatAppendFrom((Tuple.Tuple6.ValuesFunction<String, String, String, String, String, String, Stream<String>>) null));
-        assertThrows(NullPointerException.class, () -> Tuple.flatAppendFrom((Tuple.Tuple7.ValuesFunction<String, String, String, String, String, String, String, Stream<String>>) null));
+        assertThrows(NullPointerException.class, () -> Tuple.flatAppending((Tuple.Tuple1.ValuesFunction<String, Stream<String>>) null));
+        assertThrows(NullPointerException.class, () -> Tuple.flatAppending((Tuple.Tuple2.ValuesFunction<String, String, Stream<String>>) null));
+        assertThrows(NullPointerException.class, () -> Tuple.flatAppending((Tuple.Tuple3.ValuesFunction<String, String, String, Stream<String>>) null));
+        assertThrows(NullPointerException.class, () -> Tuple.flatAppending((Tuple.Tuple4.ValuesFunction<String, String, String, String, Stream<String>>) null));
+        assertThrows(NullPointerException.class, () -> Tuple.flatAppending((Tuple.Tuple5.ValuesFunction<String, String, String, String, String, Stream<String>>) null));
+        assertThrows(NullPointerException.class, () -> Tuple.flatAppending((Tuple.Tuple6.ValuesFunction<String, String, String, String, String, String, Stream<String>>) null));
+        assertThrows(NullPointerException.class, () -> Tuple.flatAppending((Tuple.Tuple7.ValuesFunction<String, String, String, String, String, String, String, Stream<String>>) null));
 
         // toMap / zip / collecting fail fast
         assertThrows(NullPointerException.class, () -> Tuple.toMap(null));
@@ -327,5 +348,57 @@ class TupleStreamTest {
         assertThrows(NullPointerException.class, () -> Tuple.collecting(count, null));
         assertThrows(NullPointerException.class, () -> Tuple.collecting(count, count, null));
         assertThrows(NullPointerException.class, () -> Tuple.collecting(count, count, count, null));
+        assertThrows(NullPointerException.class, () -> Tuple.collecting(count, count, count, count, null));
+        assertThrows(NullPointerException.class, () -> Tuple.collecting(count, count, count, count, count, null));
+        assertThrows(NullPointerException.class, () -> Tuple.collecting(count, count, count, count, count, count, null));
+        assertThrows(NullPointerException.class, () -> Tuple.collecting(count, count, count, count, count, count, count, null));
+    }
+
+    @Test
+    void spliteratorCharacteristics_and_estimateSize() {
+        var set3 = new TreeSet<>(List.of(1, 2, 3));
+        var set2 = new TreeSet<>(List.of(10, 20));
+        var set4 = new TreeSet<>(List.of(100, 200, 300, 400));
+
+        // zipWithIndex: drops SORTED, sets NONNULL | DISTINCT, preserves SIZED
+        var spIdx = Tuple.zipWithIndex(set3.stream()).spliterator();
+        assertTrue(spIdx.hasCharacteristics(Spliterator.SIZED | Spliterator.NONNULL | Spliterator.DISTINCT));
+        assertFalse(spIdx.hasCharacteristics(Spliterator.SORTED));
+        assertEquals(3L, spIdx.estimateSize());
+
+        var spIdxUnknown = Tuple.zipWithIndex(Stream.iterate(0, n -> n + 1)).spliterator();
+        assertFalse(spIdxUnknown.hasCharacteristics(Spliterator.SIZED));
+        assertEquals(Long.MAX_VALUE, spIdxUnknown.estimateSize());
+
+        // pairwise: drops DISTINCT | SORTED, sets NONNULL, size = max(0, n - 1)
+        var spPair = Tuple.pairwise(set3.stream()).spliterator();
+        assertTrue(spPair.hasCharacteristics(Spliterator.SIZED | Spliterator.NONNULL));
+        assertFalse(spPair.hasCharacteristics(Spliterator.DISTINCT));
+        assertFalse(spPair.hasCharacteristics(Spliterator.SORTED));
+        assertEquals(2L, spPair.estimateSize());
+        assertEquals(0L, Tuple.pairwise(Stream.empty()).spliterator().estimateSize());
+
+        // zip(2): intersects characteristics, drops DISTINCT | SORTED, sets NONNULL
+        var spZip2 = Tuple.zip(set3.stream(), set2.stream()).spliterator();
+        assertTrue(spZip2.hasCharacteristics(Spliterator.SIZED | Spliterator.NONNULL));
+        assertFalse(spZip2.hasCharacteristics(Spliterator.DISTINCT));
+        assertFalse(spZip2.hasCharacteristics(Spliterator.SORTED));
+        assertEquals(2L, spZip2.estimateSize());
+
+        var spZip2Unknown = Tuple.zip(set3.stream(), Stream.iterate(0, n -> n + 1)).spliterator();
+        assertFalse(spZip2Unknown.hasCharacteristics(Spliterator.SIZED));
+        assertEquals(Long.MAX_VALUE, spZip2Unknown.estimateSize());
+
+        // zip(3): intersects all 3, drops DISTINCT | SORTED, sets NONNULL
+        var spZip3 = Tuple.zip(set3.stream(), set2.stream(), set4.stream()).spliterator();
+        assertTrue(spZip3.hasCharacteristics(Spliterator.SIZED | Spliterator.NONNULL));
+        assertFalse(spZip3.hasCharacteristics(Spliterator.DISTINCT));
+        assertFalse(spZip3.hasCharacteristics(Spliterator.SORTED));
+        assertEquals(2L, spZip3.estimateSize());
+
+        var spZip3Unknown = Tuple.zip(set3.stream(), set2.stream(), Stream.iterate(0, n -> n + 1)).spliterator();
+        assertFalse(spZip3Unknown.hasCharacteristics(Spliterator.SIZED));
+        assertEquals(Long.MAX_VALUE, spZip3Unknown.estimateSize());
+        assertFalse(Tuple.zip(set3.stream(), Stream.iterate(0, n -> n + 1), set4.stream()).spliterator().hasCharacteristics(Spliterator.SIZED));
     }
 }

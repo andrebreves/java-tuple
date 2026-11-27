@@ -59,14 +59,14 @@ Item item = triple.map(Item::new);
 
 ### Stream Pipelines
 
-#### Carry-along & enrichment (`with`, `flatWith`, `appendFrom`, `flatAppendFrom`)
+#### Carry-along & enrichment (`attaching`, `flatAttaching`, `appending`, `flatAppending`)
 
 ```java
 record UserRanking(String name, int score, int rank) {}
 
 List<UserRanking> topUsers = users.stream()
-    .map(Tuple.with(this::fetchScore))                                 // (user, score)
-    .map(Tuple.appendFrom((user, score) -> computeRank(user, score)))  // (user, score, rank)
+    .map(Tuple.attaching(this::fetchScore))                                 // (user, score)
+    .map(Tuple.appending((user, score) -> computeRank(user, score)))  // (user, score, rank)
     .filter(Tuple.testing(Tuple::v3, rank -> rank <= 10))              // filter by a single position
     .sorted(Comparator.comparing(Tuple::v2, Comparator.reverseOrder()))
     .map(t -> t.mapV1(User::name))                                     // transform a single position
@@ -78,16 +78,16 @@ Expand nested collections while keeping the parent element:
 
 ```java
 var orderItems = orders.stream()
-    .flatMap(Tuple.flatWith(order -> order.items().stream()))          // (order, item)
+    .flatMap(Tuple.flatAttaching(order -> order.items().stream()))          // (order, item)
     .filter(Tuple.testing((order, item) -> item.quantity() > 0))
     .toList();
 ```
 
-#### Projecting objects (`extract`)
+#### Projecting objects (`projecting`)
 
 ```java
 var namesAndAges = users.stream()
-    .map(Tuple.extract(User::name, User::age))                         // (name, age)
+    .map(Tuple.projecting(User::name, User::age))                         // (name, age)
     .toList();
 ```
 
@@ -161,11 +161,11 @@ System.out.println(stats.v1() + " items, avg " + stats.v2());
 
 | Category | Methods |
 |---|---|
-| **Creation & Projection** | `of(v1..v8)`, `from(Map.Entry)`, `with(fn)`, `flatWith(fn)`, `extract(f1..f8)` |
+| **Creation & Projection** | `of(v1..v8)`, `from(Map.Entry)`, `attaching(fn)`, `flatAttaching(fn)`, `projecting(f1..f8)` |
 | **Access & Structure** | `v1(tuple)`..`v8(tuple)`, `reverse(tuple)` |
-| **Stream Operators** | `mapping(fn)`, `consuming(consumer)`, `testing(predicate)`, `testing(extractor, predicate)`, `appendFrom(fn)`, `flatAppendFrom(fn)` |
+| **Stream Operators** | `mapping(fn)`, `consuming(consumer)`, `testing(predicate)`, `testing(extractor, predicate)`, `appending(fn)`, `flatAppending(fn)` |
 | **Stream Utilities** | `zipWithIndex(stream)`, `pairwise(stream)`, `zip(s1, s2)`, `zip(s1, s2, s3)` |
-| **Maps & Collectors** | `stream(Map)`, `toMap(...)`, `collecting(c1..c4)` |
+| **Maps & Collectors** | `stream(Map)`, `toMap(...)`, `collecting(c1..c8)` |
 
 ### Instance methods on `Tuple1`..`Tuple8` (via `var`)
 
@@ -193,12 +193,12 @@ Version `2.0.0` is a focused redesign for modern Java and is **not binary/source
 - **`Tuple0` and degrees 9–15**: Max degree is now **8** (`Tuple1`–`Tuple8`). Beyond 8 unnamed values, prefer a `record`.
 - **`Comparable` / `compareTo`**: Removed because tuples often hold non-`Comparable` domain objects, making unconditional `Comparable` a runtime `ClassCastException` hazard. Use `Comparator.comparing(Tuple::vN)` instead.
 - **`degree()`**: Removed as tuples are not meant to be passed polymorphically as `Tuple`.
-- **`concat(TupleM)`**: Removed to eliminate $O(N^2)$ method bloat; use `append` or `Tuple.appendFrom(...)`.
+- **`concat(TupleM)`**: Removed to eliminate $O(N^2)$ method bloat; use `append` or `Tuple.appending(...)`.
 - **Public `TupleN.of(...)`**: Removed in favor of `Tuple.of(...)` as the single factory entry point.
 - **Renamed stream adapters and instance destructuring**: `Tuple.mapValues` → `Tuple.mapping`, `Tuple.consumeValues` → `Tuple.consuming`, `Tuple.testValues` → `Tuple.testing` (aligned with JDK conventions like `Comparator.comparing` and `Collectors.mapping`), and instance `mapValues` / `consumeValues` / `testValues` → `map` / `consume` / `test`.
 
 ### Added
-- **Stream pipeline helpers**: `Tuple.with`, `Tuple.flatWith`, `Tuple.extract`, `Tuple.appendFrom`, `Tuple.flatAppendFrom`, `Tuple.testing`.
+- **Stream pipeline helpers**: `Tuple.attaching`, `Tuple.flatAttaching`, `Tuple.projecting`, `Tuple.appending`, `Tuple.flatAppending`, `Tuple.testing`.
 - **Stream utilities**: `Tuple.zipWithIndex(stream)`, `Tuple.pairwise(stream)`, `Tuple.zip(...)`.
 - **Map & Collector helpers**: `Tuple.from(Map.Entry)`, `Tuple.stream(Map)`, `Tuple.toMap(...)`, `Tuple.collecting(...)`.
 - **Reversal**: `Tuple::reverse` and `tuple.reverse()` across all degrees `1..8`.

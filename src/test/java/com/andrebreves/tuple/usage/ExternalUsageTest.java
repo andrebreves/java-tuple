@@ -45,7 +45,7 @@ class ExternalUsageTest {
 
         var items = List.of("pear", "apple", "fig");
         Map<String, Integer> map = items.stream()
-                .map(Tuple.with(String::length))
+                .map(Tuple.attaching(String::length))
                 .filter(Tuple.testing(Tuple::v2, len -> len >= 4))
                 .sorted(Comparator.comparing(Tuple::v2, Comparator.reverseOrder()))
                 .collect(Tuple.toMap());

@@ -23,6 +23,7 @@ import java.util.function.Consumer;
 import java.util.function.Function;
 import java.util.function.Predicate;
 import java.util.function.Supplier;
+import java.util.stream.BaseStream;
 import java.util.stream.Collector;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
@@ -804,31 +805,28 @@ public sealed interface Tuple {
         return new Tuple2<>(requireNonNull(entry, "entry").getKey(), entry.getValue());
     }
 
-    /** Returns a function that pairs each input element with the value computed by {@code mapper}. */
-    static <T1, T2> Function<T1, Tuple2<T1, T2>> with(Function<? super T1, ? extends T2> mapper) {
+    /** Returns a function that attaches the value computed by {@code mapper} to each input element. */
+    static <T1, T2> Function<T1, Tuple2<T1, T2>> attaching(Function<? super T1, ? extends T2> mapper) {
         requireNonNull(mapper, "mapper");
         return v1 -> new Tuple2<>(v1, mapper.apply(v1));
     }
 
-    /** Returns a function that pairs each input element with every element produced by {@code mapper}. */
-    static <T1, T2> Function<T1, Stream<Tuple2<T1, T2>>> flatWith(
+    /** Returns a function that attaches every element produced by {@code mapper} to each input element. */
+    static <T1, T2> Function<T1, Stream<Tuple2<T1, T2>>> flatAttaching(
             Function<? super T1, ? extends Stream<? extends T2>> mapper) {
         requireNonNull(mapper, "mapper");
-        return v1 -> {
-            Stream<? extends T2> stream = mapper.apply(v1);
-            return stream == null ? Stream.empty() : stream.map(v2 -> new Tuple2<>(v1, v2));
-        };
+        return v1 -> safeMap(mapper.apply(v1), v2 -> new Tuple2<>(v1, v2));
     }
 
     /** Returns a function that projects an input element into a {@link Tuple1}. */
-    static <T, T1> Function<T, Tuple1<T1>> extract(
+    static <T, T1> Function<T, Tuple1<T1>> projecting(
             Function<? super T, ? extends T1> f1) {
         requireNonNull(f1, "f1");
         return t -> new Tuple1<>(f1.apply(t));
     }
 
     /** Returns a function that projects an input element into a {@link Tuple2}. */
-    static <T, T1, T2> Function<T, Tuple2<T1, T2>> extract(
+    static <T, T1, T2> Function<T, Tuple2<T1, T2>> projecting(
             Function<? super T, ? extends T1> f1,
             Function<? super T, ? extends T2> f2) {
         requireNonNull(f1, "f1");
@@ -837,7 +835,7 @@ public sealed interface Tuple {
     }
 
     /** Returns a function that projects an input element into a {@link Tuple3}. */
-    static <T, T1, T2, T3> Function<T, Tuple3<T1, T2, T3>> extract(
+    static <T, T1, T2, T3> Function<T, Tuple3<T1, T2, T3>> projecting(
             Function<? super T, ? extends T1> f1,
             Function<? super T, ? extends T2> f2,
             Function<? super T, ? extends T3> f3) {
@@ -848,7 +846,7 @@ public sealed interface Tuple {
     }
 
     /** Returns a function that projects an input element into a {@link Tuple4}. */
-    static <T, T1, T2, T3, T4> Function<T, Tuple4<T1, T2, T3, T4>> extract(
+    static <T, T1, T2, T3, T4> Function<T, Tuple4<T1, T2, T3, T4>> projecting(
             Function<? super T, ? extends T1> f1,
             Function<? super T, ? extends T2> f2,
             Function<? super T, ? extends T3> f3,
@@ -861,7 +859,7 @@ public sealed interface Tuple {
     }
 
     /** Returns a function that projects an input element into a {@link Tuple5}. */
-    static <T, T1, T2, T3, T4, T5> Function<T, Tuple5<T1, T2, T3, T4, T5>> extract(
+    static <T, T1, T2, T3, T4, T5> Function<T, Tuple5<T1, T2, T3, T4, T5>> projecting(
             Function<? super T, ? extends T1> f1,
             Function<? super T, ? extends T2> f2,
             Function<? super T, ? extends T3> f3,
@@ -876,7 +874,7 @@ public sealed interface Tuple {
     }
 
     /** Returns a function that projects an input element into a {@link Tuple6}. */
-    static <T, T1, T2, T3, T4, T5, T6> Function<T, Tuple6<T1, T2, T3, T4, T5, T6>> extract(
+    static <T, T1, T2, T3, T4, T5, T6> Function<T, Tuple6<T1, T2, T3, T4, T5, T6>> projecting(
             Function<? super T, ? extends T1> f1,
             Function<? super T, ? extends T2> f2,
             Function<? super T, ? extends T3> f3,
@@ -893,7 +891,7 @@ public sealed interface Tuple {
     }
 
     /** Returns a function that projects an input element into a {@link Tuple7}. */
-    static <T, T1, T2, T3, T4, T5, T6, T7> Function<T, Tuple7<T1, T2, T3, T4, T5, T6, T7>> extract(
+    static <T, T1, T2, T3, T4, T5, T6, T7> Function<T, Tuple7<T1, T2, T3, T4, T5, T6, T7>> projecting(
             Function<? super T, ? extends T1> f1,
             Function<? super T, ? extends T2> f2,
             Function<? super T, ? extends T3> f3,
@@ -912,7 +910,7 @@ public sealed interface Tuple {
     }
 
     /** Returns a function that projects an input element into a {@link Tuple8}. */
-    static <T, T1, T2, T3, T4, T5, T6, T7, T8> Function<T, Tuple8<T1, T2, T3, T4, T5, T6, T7, T8>> extract(
+    static <T, T1, T2, T3, T4, T5, T6, T7, T8> Function<T, Tuple8<T1, T2, T3, T4, T5, T6, T7, T8>> projecting(
             Function<? super T, ? extends T1> f1,
             Function<? super T, ? extends T2> f2,
             Function<? super T, ? extends T3> f3,
@@ -1216,119 +1214,98 @@ public sealed interface Tuple {
     }
 
     // -------------------------------------------------------------------------
-    // Stream Operators: appendFrom, flatAppendFrom
+    // Stream Operators: appending, flatAppending
     // -------------------------------------------------------------------------
 
     /** Returns a Function that computes a new value from a {@link Tuple1} and appends it. */
-    static <T1, R> Function<Tuple1<T1>, Tuple2<T1, R>> appendFrom(Tuple1.ValuesFunction<T1, R> function) {
+    static <T1, R> Function<Tuple1<T1>, Tuple2<T1, R>> appending(Tuple1.ValuesFunction<T1, R> function) {
         requireNonNull(function, "function");
         return tuple -> tuple.append(tuple.map(function));
     }
 
     /** Returns a Function that computes a new value from a {@link Tuple2} and appends it. */
-    static <T1, T2, R> Function<Tuple2<T1, T2>, Tuple3<T1, T2, R>> appendFrom(Tuple2.ValuesFunction<T1, T2, R> function) {
+    static <T1, T2, R> Function<Tuple2<T1, T2>, Tuple3<T1, T2, R>> appending(Tuple2.ValuesFunction<T1, T2, R> function) {
         requireNonNull(function, "function");
         return tuple -> tuple.append(tuple.map(function));
     }
 
     /** Returns a Function that computes a new value from a {@link Tuple3} and appends it. */
-    static <T1, T2, T3, R> Function<Tuple3<T1, T2, T3>, Tuple4<T1, T2, T3, R>> appendFrom(Tuple3.ValuesFunction<T1, T2, T3, R> function) {
+    static <T1, T2, T3, R> Function<Tuple3<T1, T2, T3>, Tuple4<T1, T2, T3, R>> appending(Tuple3.ValuesFunction<T1, T2, T3, R> function) {
         requireNonNull(function, "function");
         return tuple -> tuple.append(tuple.map(function));
     }
 
     /** Returns a Function that computes a new value from a {@link Tuple4} and appends it. */
-    static <T1, T2, T3, T4, R> Function<Tuple4<T1, T2, T3, T4>, Tuple5<T1, T2, T3, T4, R>> appendFrom(Tuple4.ValuesFunction<T1, T2, T3, T4, R> function) {
+    static <T1, T2, T3, T4, R> Function<Tuple4<T1, T2, T3, T4>, Tuple5<T1, T2, T3, T4, R>> appending(Tuple4.ValuesFunction<T1, T2, T3, T4, R> function) {
         requireNonNull(function, "function");
         return tuple -> tuple.append(tuple.map(function));
     }
 
     /** Returns a Function that computes a new value from a {@link Tuple5} and appends it. */
-    static <T1, T2, T3, T4, T5, R> Function<Tuple5<T1, T2, T3, T4, T5>, Tuple6<T1, T2, T3, T4, T5, R>> appendFrom(Tuple5.ValuesFunction<T1, T2, T3, T4, T5, R> function) {
+    static <T1, T2, T3, T4, T5, R> Function<Tuple5<T1, T2, T3, T4, T5>, Tuple6<T1, T2, T3, T4, T5, R>> appending(Tuple5.ValuesFunction<T1, T2, T3, T4, T5, R> function) {
         requireNonNull(function, "function");
         return tuple -> tuple.append(tuple.map(function));
     }
 
     /** Returns a Function that computes a new value from a {@link Tuple6} and appends it. */
-    static <T1, T2, T3, T4, T5, T6, R> Function<Tuple6<T1, T2, T3, T4, T5, T6>, Tuple7<T1, T2, T3, T4, T5, T6, R>> appendFrom(Tuple6.ValuesFunction<T1, T2, T3, T4, T5, T6, R> function) {
+    static <T1, T2, T3, T4, T5, T6, R> Function<Tuple6<T1, T2, T3, T4, T5, T6>, Tuple7<T1, T2, T3, T4, T5, T6, R>> appending(Tuple6.ValuesFunction<T1, T2, T3, T4, T5, T6, R> function) {
         requireNonNull(function, "function");
         return tuple -> tuple.append(tuple.map(function));
     }
 
     /** Returns a Function that computes a new value from a {@link Tuple7} and appends it. */
-    static <T1, T2, T3, T4, T5, T6, T7, R> Function<Tuple7<T1, T2, T3, T4, T5, T6, T7>, Tuple8<T1, T2, T3, T4, T5, T6, T7, R>> appendFrom(Tuple7.ValuesFunction<T1, T2, T3, T4, T5, T6, T7, R> function) {
+    static <T1, T2, T3, T4, T5, T6, T7, R> Function<Tuple7<T1, T2, T3, T4, T5, T6, T7>, Tuple8<T1, T2, T3, T4, T5, T6, T7, R>> appending(Tuple7.ValuesFunction<T1, T2, T3, T4, T5, T6, T7, R> function) {
         requireNonNull(function, "function");
         return tuple -> tuple.append(tuple.map(function));
     }
 
     /** Returns a Function that computes a Stream of values from a {@link Tuple1} and appends each element. */
-    static <T1, R> Function<Tuple1<T1>, Stream<Tuple2<T1, R>>> flatAppendFrom(
+    static <T1, R> Function<Tuple1<T1>, Stream<Tuple2<T1, R>>> flatAppending(
             Tuple1.ValuesFunction<T1, ? extends Stream<? extends R>> function) {
         requireNonNull(function, "function");
-        return tuple -> {
-            Stream<? extends R> stream = tuple.map(function);
-            return stream == null ? Stream.empty() : stream.map(tuple::append);
-        };
+        return tuple -> safeMap(tuple.map(function), tuple::append);
     }
 
     /** Returns a Function that computes a Stream of values from a {@link Tuple2} and appends each element. */
-    static <T1, T2, R> Function<Tuple2<T1, T2>, Stream<Tuple3<T1, T2, R>>> flatAppendFrom(
+    static <T1, T2, R> Function<Tuple2<T1, T2>, Stream<Tuple3<T1, T2, R>>> flatAppending(
             Tuple2.ValuesFunction<T1, T2, ? extends Stream<? extends R>> function) {
         requireNonNull(function, "function");
-        return tuple -> {
-            Stream<? extends R> stream = tuple.map(function);
-            return stream == null ? Stream.empty() : stream.map(tuple::append);
-        };
+        return tuple -> safeMap(tuple.map(function), tuple::append);
     }
 
     /** Returns a Function that computes a Stream of values from a {@link Tuple3} and appends each element. */
-    static <T1, T2, T3, R> Function<Tuple3<T1, T2, T3>, Stream<Tuple4<T1, T2, T3, R>>> flatAppendFrom(
+    static <T1, T2, T3, R> Function<Tuple3<T1, T2, T3>, Stream<Tuple4<T1, T2, T3, R>>> flatAppending(
             Tuple3.ValuesFunction<T1, T2, T3, ? extends Stream<? extends R>> function) {
         requireNonNull(function, "function");
-        return tuple -> {
-            Stream<? extends R> stream = tuple.map(function);
-            return stream == null ? Stream.empty() : stream.map(tuple::append);
-        };
+        return tuple -> safeMap(tuple.map(function), tuple::append);
     }
 
     /** Returns a Function that computes a Stream of values from a {@link Tuple4} and appends each element. */
-    static <T1, T2, T3, T4, R> Function<Tuple4<T1, T2, T3, T4>, Stream<Tuple5<T1, T2, T3, T4, R>>> flatAppendFrom(
+    static <T1, T2, T3, T4, R> Function<Tuple4<T1, T2, T3, T4>, Stream<Tuple5<T1, T2, T3, T4, R>>> flatAppending(
             Tuple4.ValuesFunction<T1, T2, T3, T4, ? extends Stream<? extends R>> function) {
         requireNonNull(function, "function");
-        return tuple -> {
-            Stream<? extends R> stream = tuple.map(function);
-            return stream == null ? Stream.empty() : stream.map(tuple::append);
-        };
+        return tuple -> safeMap(tuple.map(function), tuple::append);
     }
 
     /** Returns a Function that computes a Stream of values from a {@link Tuple5} and appends each element. */
-    static <T1, T2, T3, T4, T5, R> Function<Tuple5<T1, T2, T3, T4, T5>, Stream<Tuple6<T1, T2, T3, T4, T5, R>>> flatAppendFrom(
+    static <T1, T2, T3, T4, T5, R> Function<Tuple5<T1, T2, T3, T4, T5>, Stream<Tuple6<T1, T2, T3, T4, T5, R>>> flatAppending(
             Tuple5.ValuesFunction<T1, T2, T3, T4, T5, ? extends Stream<? extends R>> function) {
         requireNonNull(function, "function");
-        return tuple -> {
-            Stream<? extends R> stream = tuple.map(function);
-            return stream == null ? Stream.empty() : stream.map(tuple::append);
-        };
+        return tuple -> safeMap(tuple.map(function), tuple::append);
     }
 
     /** Returns a Function that computes a Stream of values from a {@link Tuple6} and appends each element. */
-    static <T1, T2, T3, T4, T5, T6, R> Function<Tuple6<T1, T2, T3, T4, T5, T6>, Stream<Tuple7<T1, T2, T3, T4, T5, T6, R>>> flatAppendFrom(
+    static <T1, T2, T3, T4, T5, T6, R> Function<Tuple6<T1, T2, T3, T4, T5, T6>, Stream<Tuple7<T1, T2, T3, T4, T5, T6, R>>> flatAppending(
             Tuple6.ValuesFunction<T1, T2, T3, T4, T5, T6, ? extends Stream<? extends R>> function) {
         requireNonNull(function, "function");
-        return tuple -> {
-            Stream<? extends R> stream = tuple.map(function);
-            return stream == null ? Stream.empty() : stream.map(tuple::append);
-        };
+        return tuple -> safeMap(tuple.map(function), tuple::append);
     }
 
     /** Returns a Function that computes a Stream of values from a {@link Tuple7} and appends each element. */
-    static <T1, T2, T3, T4, T5, T6, T7, R> Function<Tuple7<T1, T2, T3, T4, T5, T6, T7>, Stream<Tuple8<T1, T2, T3, T4, T5, T6, T7, R>>> flatAppendFrom(
+    static <T1, T2, T3, T4, T5, T6, T7, R> Function<Tuple7<T1, T2, T3, T4, T5, T6, T7>, Stream<Tuple8<T1, T2, T3, T4, T5, T6, T7, R>>> flatAppending(
             Tuple7.ValuesFunction<T1, T2, T3, T4, T5, T6, T7, ? extends Stream<? extends R>> function) {
         requireNonNull(function, "function");
-        return tuple -> {
-            Stream<? extends R> stream = tuple.map(function);
-            return stream == null ? Stream.empty() : stream.map(tuple::append);
-        };
+        return tuple -> safeMap(tuple.map(function), tuple::append);
     }
 
     // -------------------------------------------------------------------------
@@ -1361,10 +1338,7 @@ public sealed interface Tuple {
                 return new Tuple2<>(index++, it.next());
             }
         };
-        Spliterator<Tuple2<Long, T>> spliterator = ((characteristics & Spliterator.SIZED) != 0)
-                ? Spliterators.spliterator(indexed, sp.estimateSize(), characteristics)
-                : Spliterators.spliteratorUnknownSize(indexed, characteristics);
-        return StreamSupport.stream(spliterator, false).onClose(stream::close);
+        return streamOf(indexed, sp.estimateSize(), characteristics, stream);
     }
 
     /**
@@ -1405,10 +1379,7 @@ public sealed interface Tuple {
                 return pair;
             }
         };
-        Spliterator<Tuple2<T, T>> spliterator = ((characteristics & Spliterator.SIZED) != 0)
-                ? Spliterators.spliterator(pairs, Math.max(0L, sp.estimateSize() - 1L), characteristics)
-                : Spliterators.spliteratorUnknownSize(pairs, characteristics);
-        return StreamSupport.stream(spliterator, false).onClose(stream::close);
+        return streamOf(pairs, Math.max(0L, sp.estimateSize() - 1L), characteristics, stream);
     }
 
     // -------------------------------------------------------------------------
@@ -1459,12 +1430,7 @@ public sealed interface Tuple {
                 return new Tuple2<>(it1.next(), it2.next());
             }
         };
-        Spliterator<Tuple2<T1, T2>> spliterator = ((characteristics & Spliterator.SIZED) != 0)
-                ? Spliterators.spliterator(zipped, Math.min(sp1.estimateSize(), sp2.estimateSize()), characteristics)
-                : Spliterators.spliteratorUnknownSize(zipped, characteristics);
-        return StreamSupport.stream(spliterator, false)
-                .onClose(s1::close)
-                .onClose(s2::close);
+        return streamOf(zipped, Math.min(sp1.estimateSize(), sp2.estimateSize()), characteristics, s1, s2);
     }
 
     /**
@@ -1495,13 +1461,7 @@ public sealed interface Tuple {
             }
         };
         long size = Math.min(sp1.estimateSize(), Math.min(sp2.estimateSize(), sp3.estimateSize()));
-        Spliterator<Tuple3<T1, T2, T3>> spliterator = ((characteristics & Spliterator.SIZED) != 0)
-                ? Spliterators.spliterator(zipped, size, characteristics)
-                : Spliterators.spliteratorUnknownSize(zipped, characteristics);
-        return StreamSupport.stream(spliterator, false)
-                .onClose(s1::close)
-                .onClose(s2::close)
-                .onClose(s3::close);
+        return streamOf(zipped, size, characteristics, s1, s2, s3);
     }
 
     /** Returns a Collector that wraps the result of {@code c1} in a {@link Tuple1}. */
@@ -1523,7 +1483,8 @@ public sealed interface Tuple {
             Collector<? super T, ?, R1> c1,
             Collector<? super T, ?, R2> c2,
             Collector<? super T, ?, R3> c3) {
-        return Collectors.teeing(Tuple.<T, R1, R2>collecting(c1, c2), requireNonNull(c3, "c3"), Tuple2::append);
+        return Collectors.<T, Tuple2<R1, R2>, R3, Tuple3<R1, R2, R3>>teeing(
+                Tuple.<T, R1, R2>collecting(c1, c2), requireNonNull(c3, "c3"), Tuple2::append);
     }
 
     /** Returns a Collector that feeds each element to four downstream collectors and combines their results into a {@link Tuple4}. */
@@ -1532,6 +1493,80 @@ public sealed interface Tuple {
             Collector<? super T, ?, R2> c2,
             Collector<? super T, ?, R3> c3,
             Collector<? super T, ?, R4> c4) {
-        return Collectors.teeing(Tuple.<T, R1, R2, R3>collecting(c1, c2, c3), requireNonNull(c4, "c4"), Tuple3::append);
+        return Collectors.<T, Tuple3<R1, R2, R3>, R4, Tuple4<R1, R2, R3, R4>>teeing(
+                Tuple.<T, R1, R2, R3>collecting(c1, c2, c3), requireNonNull(c4, "c4"), Tuple3::append);
+    }
+
+    /** Returns a Collector that feeds each element to five downstream collectors and combines their results into a {@link Tuple5}. */
+    static <T, R1, R2, R3, R4, R5> Collector<T, ?, Tuple5<R1, R2, R3, R4, R5>> collecting(
+            Collector<? super T, ?, R1> c1,
+            Collector<? super T, ?, R2> c2,
+            Collector<? super T, ?, R3> c3,
+            Collector<? super T, ?, R4> c4,
+            Collector<? super T, ?, R5> c5) {
+        return Collectors.<T, Tuple4<R1, R2, R3, R4>, R5, Tuple5<R1, R2, R3, R4, R5>>teeing(
+                Tuple.<T, R1, R2, R3, R4>collecting(c1, c2, c3, c4), requireNonNull(c5, "c5"), Tuple4::append);
+    }
+
+    /** Returns a Collector that feeds each element to six downstream collectors and combines their results into a {@link Tuple6}. */
+    static <T, R1, R2, R3, R4, R5, R6> Collector<T, ?, Tuple6<R1, R2, R3, R4, R5, R6>> collecting(
+            Collector<? super T, ?, R1> c1,
+            Collector<? super T, ?, R2> c2,
+            Collector<? super T, ?, R3> c3,
+            Collector<? super T, ?, R4> c4,
+            Collector<? super T, ?, R5> c5,
+            Collector<? super T, ?, R6> c6) {
+        return Collectors.<T, Tuple5<R1, R2, R3, R4, R5>, R6, Tuple6<R1, R2, R3, R4, R5, R6>>teeing(
+                Tuple.<T, R1, R2, R3, R4, R5>collecting(c1, c2, c3, c4, c5), requireNonNull(c6, "c6"), Tuple5::append);
+    }
+
+    /** Returns a Collector that feeds each element to seven downstream collectors and combines their results into a {@link Tuple7}. */
+    static <T, R1, R2, R3, R4, R5, R6, R7> Collector<T, ?, Tuple7<R1, R2, R3, R4, R5, R6, R7>> collecting(
+            Collector<? super T, ?, R1> c1,
+            Collector<? super T, ?, R2> c2,
+            Collector<? super T, ?, R3> c3,
+            Collector<? super T, ?, R4> c4,
+            Collector<? super T, ?, R5> c5,
+            Collector<? super T, ?, R6> c6,
+            Collector<? super T, ?, R7> c7) {
+        return Collectors.<T, Tuple6<R1, R2, R3, R4, R5, R6>, R7, Tuple7<R1, R2, R3, R4, R5, R6, R7>>teeing(
+                Tuple.<T, R1, R2, R3, R4, R5, R6>collecting(c1, c2, c3, c4, c5, c6), requireNonNull(c7, "c7"), Tuple6::append);
+    }
+
+    /** Returns a Collector that feeds each element to eight downstream collectors and combines their results into a {@link Tuple8}. */
+    static <T, R1, R2, R3, R4, R5, R6, R7, R8> Collector<T, ?, Tuple8<R1, R2, R3, R4, R5, R6, R7, R8>> collecting(
+            Collector<? super T, ?, R1> c1,
+            Collector<? super T, ?, R2> c2,
+            Collector<? super T, ?, R3> c3,
+            Collector<? super T, ?, R4> c4,
+            Collector<? super T, ?, R5> c5,
+            Collector<? super T, ?, R6> c6,
+            Collector<? super T, ?, R7> c7,
+            Collector<? super T, ?, R8> c8) {
+        return Collectors.<T, Tuple7<R1, R2, R3, R4, R5, R6, R7>, R8, Tuple8<R1, R2, R3, R4, R5, R6, R7, R8>>teeing(
+                Tuple.<T, R1, R2, R3, R4, R5, R6, R7>collecting(c1, c2, c3, c4, c5, c6, c7), requireNonNull(c8, "c8"), Tuple7::append);
+    }
+
+    // -------------------------------------------------------------------------
+    // Internal Helpers
+    // -------------------------------------------------------------------------
+
+    private static <T, R> Stream<R> safeMap(Stream<? extends T> stream, Function<? super T, ? extends R> mapper) {
+        return stream == null ? Stream.empty() : stream.map(mapper);
+    }
+
+    private static <T> Stream<T> streamOf(
+            Iterator<T> iterator,
+            long size,
+            int characteristics,
+            BaseStream<?, ?>... sources) {
+        Spliterator<T> spliterator = ((characteristics & Spliterator.SIZED) != 0)
+                ? Spliterators.spliterator(iterator, size, characteristics)
+                : Spliterators.spliteratorUnknownSize(iterator, characteristics);
+        Stream<T> result = StreamSupport.stream(spliterator, false);
+        for (BaseStream<?, ?> source : sources) {
+            result = result.onClose(source::close);
+        }
+        return result;
     }
 }
