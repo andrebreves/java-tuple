@@ -3,3 +3,6 @@ target
 .project
 .settings
 .idea
+.vscode
+.DS_Store
+*.iml
