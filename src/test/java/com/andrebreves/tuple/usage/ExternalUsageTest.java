@@ -22,6 +22,7 @@ import java.util.Map;
 import java.util.stream.Collectors;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
  * Verifies that external callers only ever need to import {@link Tuple}
@@ -35,8 +36,12 @@ class ExternalUsageTest {
     void fullWorkflowImportingOnlyTuple() {
         var pair = Tuple.of("apples", 3);
         var tripled = pair.mapV2(n -> n * 3);
-        Summary summary = tripled.mapValues(Summary::new);
+        Summary summary = tripled.map(Summary::new);
         assertEquals(new Summary("apples", 9), summary);
+        assertTrue(tripled.test((label, total) -> total > 5));
+        var consumed = new StringBuilder();
+        tripled.consume((label, total) -> consumed.append(label).append('=').append(total));
+        assertEquals("apples=9", consumed.toString());
 
         var items = List.of("pear", "apple", "fig");
         Map<String, Integer> map = items.stream()
@@ -46,7 +51,8 @@ class ExternalUsageTest {
                 .collect(Tuple.toMap());
         assertEquals(Map.of("apple", 5, "pear", 4), map);
 
-        var indexed = Tuple.withIndex(items.stream())
+        var indexed = Tuple.zipWithIndex(items.stream())
+                .filter(Tuple.testing((idx, item) -> idx < 3))
                 .map(Tuple::reverse)
                 .collect(Tuple.toMap());
         assertEquals(Map.of("pear", 0L, "apple", 1L, "fig", 2L), indexed);

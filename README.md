@@ -11,7 +11,7 @@ A lightweight, zero-dependency, Stream-friendly Tuple library for **Java 17+**.
 `java-tuple` 2.0 is built around four deliberate design principles:
 
 1. **Single entry point (`Tuple`)**: Import and reference only `Tuple`. Concrete types (`Tuple1`–`Tuple8`) are nested `record`s inside `public sealed interface Tuple` and are meant to stay out of sight via `var`, lambda type inference, and `Tuple::...` method references.
-2. **Ephemeral, local data only**: Tuples are intended strictly for transient intermediate transformations inside methods and Stream pipelines. For anything long-lived, domain-meaningful, or crossing method boundaries, materialize into a Java `record` (e.g., via `Tuple.mapValues(MyRecord::new)`).
+2. **Ephemeral, local data only**: Tuples are intended strictly for transient intermediate transformations inside methods and Stream pipelines. For anything long-lived, domain-meaningful, or crossing method boundaries, materialize into a Java `record` (e.g., via `Tuple.mapping(MyRecord::new)`).
 3. **Symmetry across degrees 1–8**: Every polymorphic operation supports degrees 1 through 8 uniformly, so adding or removing a field mid-pipeline does not force rewrites downstream.
 4. **Modern Java, zero dependencies**: Built as a single public source file (`Tuple.java`) leveraging `sealed interface`, `record`, and `Collectors::teeing`, with no runtime dependencies.
 
@@ -54,7 +54,7 @@ var flipped = pair.reverse();                // [2, "v1"]
 
 // Materialize into a record when leaving the local scope
 record Item(String name, int qty, boolean active) {}
-Item item = triple.mapValues(Item::new);
+Item item = triple.map(Item::new);
 ```
 
 ### Stream Pipelines
@@ -70,7 +70,7 @@ List<UserRanking> topUsers = users.stream()
     .filter(Tuple.testing(Tuple::v3, rank -> rank <= 10))              // filter by a single position
     .sorted(Comparator.comparing(Tuple::v2, Comparator.reverseOrder()))
     .map(t -> t.mapV1(User::name))                                     // transform a single position
-    .map(Tuple.mapValues(UserRanking::new))                            // tuple -> record
+    .map(Tuple.mapping(UserRanking::new))                            // tuple -> record
     .toList();
 ```
 
@@ -79,7 +79,7 @@ Expand nested collections while keeping the parent element:
 ```java
 var orderItems = orders.stream()
     .flatMap(Tuple.flatWith(order -> order.items().stream()))          // (order, item)
-    .filter(Tuple.testValues((order, item) -> item.quantity() > 0))
+    .filter(Tuple.testing((order, item) -> item.quantity() > 0))
     .toList();
 ```
 
@@ -106,23 +106,23 @@ tuples.stream()
 
 tuples.stream()
     .map(Tuple::reverse)                // ("x", 1, "a"), ...
-    .forEach(Tuple.consumeValues((v1, v2, v3) -> System.out.println(v1 + ":" + v2)));
+    .forEach(Tuple.consuming((v1, v2, v3) -> System.out.println(v1 + ":" + v2)));
 ```
 
 > **Tip on sorting with `Comparator.comparing`**: Use `Comparator.comparing(Tuple::v2, Comparator.reverseOrder())` instead of `Comparator.comparing(Tuple::v2).reversed()`. Chaining `.reversed()` breaks target-type propagation in Java, preventing the compiler from resolving the overloaded `Tuple::v2` method reference.
 
-### Stream Utilities (`withIndex`, `pairwise`, `zip`)
+### Stream Utilities (`zipWithIndex`, `pairwise`, `zip`)
 
 All stream utilities are lazy and propagate `Stream.close()` to their input stream(s):
 
 ```java
 // Attach 0-based index
-var indexed = Tuple.withIndex(names.stream().filter(s -> !s.isBlank()))
+var indexed = Tuple.zipWithIndex(names.stream().filter(s -> !s.isBlank()))
     .toList();                          // (0L, name0), (1L, name1), ...
 
 // Consecutive sliding pairs (a, b), (b, c), ...
 var deltas = Tuple.pairwise(prices.stream())
-    .map(Tuple.mapValues((prev, curr) -> curr - prev))
+    .map(Tuple.mapping((prev, curr) -> curr - prev))
     .toList();
 
 // Zip 2 or 3 streams lazily
@@ -141,7 +141,7 @@ var inverted = Tuple.stream(map)
 // Or convert Map.Entry via method reference
 var entries = map.entrySet().stream()
     .map(Tuple::from)
-    .filter(Tuple.testValues((k, v) -> v > 0))
+    .filter(Tuple.testing((k, v) -> v > 0))
     .collect(Tuple.toMap());
 
 // Multiple aggregations in a single pass
@@ -163,8 +163,8 @@ System.out.println(stats.v1() + " items, avg " + stats.v2());
 |---|---|
 | **Creation & Projection** | `of(v1..v8)`, `from(Map.Entry)`, `with(fn)`, `flatWith(fn)`, `extract(f1..f8)` |
 | **Access & Structure** | `v1(tuple)`..`v8(tuple)`, `reverse(tuple)` |
-| **Stream Operators** | `mapValues(fn)`, `consumeValues(consumer)`, `testValues(predicate)`, `appendFrom(fn)`, `flatAppendFrom(fn)`, `testing(extractor, predicate)` |
-| **Stream Utilities** | `withIndex(stream)`, `pairwise(stream)`, `zip(s1, s2)`, `zip(s1, s2, s3)` |
+| **Stream Operators** | `mapping(fn)`, `consuming(consumer)`, `testing(predicate)`, `testing(extractor, predicate)`, `appendFrom(fn)`, `flatAppendFrom(fn)` |
+| **Stream Utilities** | `zipWithIndex(stream)`, `pairwise(stream)`, `zip(s1, s2)`, `zip(s1, s2, s3)` |
 | **Maps & Collectors** | `stream(Map)`, `toMap(...)`, `collecting(c1..c4)` |
 
 ### Instance methods on `Tuple1`..`Tuple8` (via `var`)
@@ -173,7 +173,9 @@ System.out.println(stats.v1() + " items, avg " + stats.v2());
 - `mapV1(fn)`..`mapVN(fn)` — transform a single position, keeping all others unchanged
 - `append(value)` — return a `Tuple(N+1)` with the appended value *(for degrees 1–7)*
 - `reverse()` — return a tuple with values in reversed order
-- `mapValues(fn)` — destructure values into a result or `record`
+- `map(fn)` — destructure values into a result or `record`
+- `consume(consumer)` — destructure values into a consumer (e.g. `tuple.consume(repository::save)`)
+- `test(predicate)` — destructure values into a predicate (e.g. `tuple.test(validator::isEligible)`)
 
 ---
 
@@ -193,10 +195,10 @@ Version `2.0.0` is a focused redesign for modern Java and is **not binary/source
 - **`degree()`**: Removed as tuples are not meant to be passed polymorphically as `Tuple`.
 - **`concat(TupleM)`**: Removed to eliminate $O(N^2)$ method bloat; use `append` or `Tuple.appendFrom(...)`.
 - **Public `TupleN.of(...)`**: Removed in favor of `Tuple.of(...)` as the single factory entry point.
-- **Public instance `consumeValues` / `testValues`**: Exposed through `Tuple.consumeValues(...)` and `Tuple.testValues(...)` for Stream pipelines, keeping instance autocomplete focused on `v1..vN`, `mapV1..mapVN`, `append`, `reverse`, and `mapValues`.
+- **Renamed stream adapters and instance destructuring**: `Tuple.mapValues` → `Tuple.mapping`, `Tuple.consumeValues` → `Tuple.consuming`, `Tuple.testValues` → `Tuple.testing` (aligned with JDK conventions like `Comparator.comparing` and `Collectors.mapping`), and instance `mapValues` / `consumeValues` / `testValues` → `map` / `consume` / `test`.
 
 ### Added
 - **Stream pipeline helpers**: `Tuple.with`, `Tuple.flatWith`, `Tuple.extract`, `Tuple.appendFrom`, `Tuple.flatAppendFrom`, `Tuple.testing`.
-- **Stream utilities**: `Tuple.withIndex(stream)`, `Tuple.pairwise(stream)`, `Tuple.zip(...)`.
+- **Stream utilities**: `Tuple.zipWithIndex(stream)`, `Tuple.pairwise(stream)`, `Tuple.zip(...)`.
 - **Map & Collector helpers**: `Tuple.from(Map.Entry)`, `Tuple.stream(Map)`, `Tuple.toMap(...)`, `Tuple.collecting(...)`.
 - **Reversal**: `Tuple::reverse` and `tuple.reverse()` across all degrees `1..8`.
