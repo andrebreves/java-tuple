@@ -1,4 +1,4 @@
-/**
+/*
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
  * You may obtain a copy of the License at
@@ -13,809 +13,284 @@
  */
 package com.andrebreves.tuple;
 
-import org.junit.*;
-import static org.junit.Assert.*;
-
-public class TupleTest {
-
-    @Test
-    public void of_shouldReturnNonNullTuple0Instance_whenCalledWithNoArguments() {
-        assertEquals(Tuple0.class, Tuple.of().getClass());
-    }
-
-    @Test
-    public void of_shouldReturnNonNullTuple1Instance_whenCalledWith1Argument() {
-        assertEquals(Tuple1.class, Tuple.of("v1").getClass());
-    }
-
-    @Test
-    public void of_shouldReturnNonNullTuple2Instance_whenCalledWith2Arguments() {
-        assertEquals(Tuple2.class, Tuple.of("v1", "v2").getClass());
-    }
-
-    @Test
-    public void of_shouldReturnNonNullTuple3Instance_whenCalledWith3Arguments() {
-        assertEquals(Tuple3.class, Tuple.of("v1", "v2", "v3").getClass());
-    }
-
-    @Test
-    public void of_shouldReturnNonNullTuple4Instance_whenCalledWith4Arguments() {
-        assertEquals(Tuple4.class, Tuple.of("v1", "v2", "v3", "v4").getClass());
-    }
-
-    @Test
-    public void of_shouldReturnNonNullTuple5Instance_whenCalledWith5Arguments() {
-        assertEquals(Tuple5.class, Tuple.of("v1", "v2", "v3", "v4", "v5").getClass());
-    }
-
-    @Test
-    public void of_shouldReturnNonNullTuple6Instance_whenCalledWith6Arguments() {
-        assertEquals(Tuple6.class, Tuple.of("v1", "v2", "v3", "v4", "v5", "v6").getClass());
-    }
-
-    @Test
-    public void of_shouldReturnNonNullTuple7Instance_whenCalledWith7Arguments() {
-        assertEquals(Tuple7.class, Tuple.of("v1", "v2", "v3", "v4", "v5", "v6", "v7").getClass());
-    }
-
-    @Test
-    public void of_shouldReturnNonNullTuple8Instance_whenCalledWith8Arguments() {
-        assertEquals(Tuple8.class, Tuple.of("v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8").getClass());
-    }
-
-    @Test
-    public void of_shouldReturnNonNullTuple9Instance_whenCalledWith9Arguments() {
-        assertEquals(Tuple9.class, Tuple.of("v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8", "v9").getClass());
-    }
-
-    @Test
-    public void of_shouldReturnNonNullTuple10Instance_whenCalledWith10Arguments() {
-        assertEquals(Tuple10.class, Tuple.of("v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8", "v9", "v10").getClass());
-    }
-
-    @Test
-    public void of_shouldReturnNonNullTuple11Instance_whenCalledWith11Arguments() {
-        assertEquals(Tuple11.class, Tuple.of("v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8", "v9", "v10", "v11").getClass());
-    }
-
-    @Test
-    public void of_shouldReturnNonNullTuple12Instance_whenCalledWith12Arguments() {
-        assertEquals(Tuple12.class, Tuple.of("v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8", "v9", "v10", "v11", "v12").getClass());
-    }
-
-    @Test
-    public void of_shouldReturnNonNullTuple13Instance_whenCalledWith13Arguments() {
-        assertEquals(Tuple13.class, Tuple.of("v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8", "v9", "v10", "v11", "v12", "v13").getClass());
-    }
-
-    @Test
-    public void of_shouldReturnNonNullTuple14Instance_whenCalledWith14Arguments() {
-        assertEquals(Tuple14.class, Tuple.of("v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8", "v9", "v10", "v11", "v12", "v13", "v14").getClass());
-    }
-
-    @Test
-    public void of_shouldReturnNonNullTuple15Instance_whenCalledWith15Arguments() {
-        assertEquals(Tuple15.class, Tuple.of("v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8", "v9", "v10", "v11", "v12", "v13", "v14", "v15").getClass());
-    }
-
-    @Test
-    public void v1_shouldReturnCorrectValue_whenCalledWithTuple1() {
-        assertEquals("v1", Tuple.of("v1").v1());
-        assertEquals("v1", Tuple.v1(Tuple.of("v1")));
-    }
-
-    @Test
-    public void v1_shouldReturnCorrectValue_whenCalledWithTuple2() {
-        assertEquals("v1", Tuple.of("v1", "v2").v1());
-        assertEquals("v1", Tuple.v1(Tuple.of("v1", "v2")));
-    }
-
-    @Test
-    public void v2_shouldReturnCorrectValue_whenCalledWithTuple2() {
-        assertEquals("v2", Tuple.of("v1", "v2").v2());
-        assertEquals("v2", Tuple.v2(Tuple.of("v1", "v2")));
-    }
-
-    @Test
-    public void v1_shouldReturnCorrectValue_whenCalledWithTuple3() {
-        assertEquals("v1", Tuple.of("v1", "v2", "v3").v1());
-        assertEquals("v1", Tuple.v1(Tuple.of("v1", "v2", "v3")));
-    }
-
-    @Test
-    public void v2_shouldReturnCorrectValue_whenCalledWithTuple3() {
-        assertEquals("v2", Tuple.of("v1", "v2", "v3").v2());
-        assertEquals("v2", Tuple.v2(Tuple.of("v1", "v2", "v3")));
-    }
-
-    @Test
-    public void v3_shouldReturnCorrectValue_whenCalledWithTuple3() {
-        assertEquals("v3", Tuple.of("v1", "v2", "v3").v3());
-        assertEquals("v3", Tuple.v3(Tuple.of("v1", "v2", "v3")));
-    }
-
-    @Test
-    public void v1_shouldReturnCorrectValue_whenCalledWithTuple4() {
-        assertEquals("v1", Tuple.of("v1", "v2", "v3", "v4").v1());
-        assertEquals("v1", Tuple.v1(Tuple.of("v1", "v2", "v3", "v4")));
-    }
-
-    @Test
-    public void v2_shouldReturnCorrectValue_whenCalledWithTuple4() {
-        assertEquals("v2", Tuple.of("v1", "v2", "v3", "v4").v2());
-        assertEquals("v2", Tuple.v2(Tuple.of("v1", "v2", "v3", "v4")));
-    }
-
-    @Test
-    public void v3_shouldReturnCorrectValue_whenCalledWithTuple4() {
-        assertEquals("v3", Tuple.of("v1", "v2", "v3", "v4").v3());
-        assertEquals("v3", Tuple.v3(Tuple.of("v1", "v2", "v3", "v4")));
-    }
-
-    @Test
-    public void v4_shouldReturnCorrectValue_whenCalledWithTuple4() {
-        assertEquals("v4", Tuple.of("v1", "v2", "v3", "v4").v4());
-        assertEquals("v4", Tuple.v4(Tuple.of("v1", "v2", "v3", "v4")));
-    }
-
-    @Test
-    public void v1_shouldReturnCorrectValue_whenCalledWithTuple5() {
-        assertEquals("v1", Tuple.of("v1", "v2", "v3", "v4", "v5").v1());
-        assertEquals("v1", Tuple.v1(Tuple.of("v1", "v2", "v3", "v4", "v5")));
-    }
-
-    @Test
-    public void v2_shouldReturnCorrectValue_whenCalledWithTuple5() {
-        assertEquals("v2", Tuple.of("v1", "v2", "v3", "v4", "v5").v2());
-        assertEquals("v2", Tuple.v2(Tuple.of("v1", "v2", "v3", "v4", "v5")));
-    }
-
-    @Test
-    public void v3_shouldReturnCorrectValue_whenCalledWithTuple5() {
-        assertEquals("v3", Tuple.of("v1", "v2", "v3", "v4", "v5").v3());
-        assertEquals("v3", Tuple.v3(Tuple.of("v1", "v2", "v3", "v4", "v5")));
-    }
-
-    @Test
-    public void v4_shouldReturnCorrectValue_whenCalledWithTuple5() {
-        assertEquals("v4", Tuple.of("v1", "v2", "v3", "v4", "v5").v4());
-        assertEquals("v4", Tuple.v4(Tuple.of("v1", "v2", "v3", "v4", "v5")));
-    }
-
-    @Test
-    public void v5_shouldReturnCorrectValue_whenCalledWithTuple5() {
-        assertEquals("v5", Tuple.of("v1", "v2", "v3", "v4", "v5").v5());
-        assertEquals("v5", Tuple.v5(Tuple.of("v1", "v2", "v3", "v4", "v5")));
-    }
-
-    @Test
-    public void v1_shouldReturnCorrectValue_whenCalledWithTuple6() {
-        assertEquals("v1", Tuple.of("v1", "v2", "v3", "v4", "v5", "v6").v1());
-        assertEquals("v1", Tuple.v1(Tuple.of("v1", "v2", "v3", "v4", "v5", "v6")));
-    }
-
-    @Test
-    public void v2_shouldReturnCorrectValue_whenCalledWithTuple6() {
-        assertEquals("v2", Tuple.of("v1", "v2", "v3", "v4", "v5", "v6").v2());
-        assertEquals("v2", Tuple.v2(Tuple.of("v1", "v2", "v3", "v4", "v5", "v6")));
-    }
-
-    @Test
-    public void v3_shouldReturnCorrectValue_whenCalledWithTuple6() {
-        assertEquals("v3", Tuple.of("v1", "v2", "v3", "v4", "v5", "v6").v3());
-        assertEquals("v3", Tuple.v3(Tuple.of("v1", "v2", "v3", "v4", "v5", "v6")));
-    }
-
-    @Test
-    public void v4_shouldReturnCorrectValue_whenCalledWithTuple6() {
-        assertEquals("v4", Tuple.of("v1", "v2", "v3", "v4", "v5", "v6").v4());
-        assertEquals("v4", Tuple.v4(Tuple.of("v1", "v2", "v3", "v4", "v5", "v6")));
-    }
-
-    @Test
-    public void v5_shouldReturnCorrectValue_whenCalledWithTuple6() {
-        assertEquals("v5", Tuple.of("v1", "v2", "v3", "v4", "v5", "v6").v5());
-        assertEquals("v5", Tuple.v5(Tuple.of("v1", "v2", "v3", "v4", "v5", "v6")));
-    }
-
-    @Test
-    public void v6_shouldReturnCorrectValue_whenCalledWithTuple6() {
-        assertEquals("v6", Tuple.of("v1", "v2", "v3", "v4", "v5", "v6").v6());
-        assertEquals("v6", Tuple.v6(Tuple.of("v1", "v2", "v3", "v4", "v5", "v6")));
-    }
-
-    @Test
-    public void v1_shouldReturnCorrectValue_whenCalledWithTuple7() {
-        assertEquals("v1", Tuple.of("v1", "v2", "v3", "v4", "v5", "v6", "v7").v1());
-        assertEquals("v1", Tuple.v1(Tuple.of("v1", "v2", "v3", "v4", "v5", "v6", "v7")));
-    }
-
-    @Test
-    public void v2_shouldReturnCorrectValue_whenCalledWithTuple7() {
-        assertEquals("v2", Tuple.of("v1", "v2", "v3", "v4", "v5", "v6", "v7").v2());
-        assertEquals("v2", Tuple.v2(Tuple.of("v1", "v2", "v3", "v4", "v5", "v6", "v7")));
-    }
-
-    @Test
-    public void v3_shouldReturnCorrectValue_whenCalledWithTuple7() {
-        assertEquals("v3", Tuple.of("v1", "v2", "v3", "v4", "v5", "v6", "v7").v3());
-        assertEquals("v3", Tuple.v3(Tuple.of("v1", "v2", "v3", "v4", "v5", "v6", "v7")));
-    }
-
-    @Test
-    public void v4_shouldReturnCorrectValue_whenCalledWithTuple7() {
-        assertEquals("v4", Tuple.of("v1", "v2", "v3", "v4", "v5", "v6", "v7").v4());
-        assertEquals("v4", Tuple.v4(Tuple.of("v1", "v2", "v3", "v4", "v5", "v6", "v7")));
-    }
-
-    @Test
-    public void v5_shouldReturnCorrectValue_whenCalledWithTuple7() {
-        assertEquals("v5", Tuple.of("v1", "v2", "v3", "v4", "v5", "v6", "v7").v5());
-        assertEquals("v5", Tuple.v5(Tuple.of("v1", "v2", "v3", "v4", "v5", "v6", "v7")));
-    }
-
-    @Test
-    public void v6_shouldReturnCorrectValue_whenCalledWithTuple7() {
-        assertEquals("v6", Tuple.of("v1", "v2", "v3", "v4", "v5", "v6", "v7").v6());
-        assertEquals("v6", Tuple.v6(Tuple.of("v1", "v2", "v3", "v4", "v5", "v6", "v7")));
-    }
-
-    @Test
-    public void v7_shouldReturnCorrectValue_whenCalledWithTuple7() {
-        assertEquals("v7", Tuple.of("v1", "v2", "v3", "v4", "v5", "v6", "v7").v7());
-        assertEquals("v7", Tuple.v7(Tuple.of("v1", "v2", "v3", "v4", "v5", "v6", "v7")));
-    }
-
-    @Test
-    public void v1_shouldReturnCorrectValue_whenCalledWithTuple8() {
-        assertEquals("v1", Tuple.of("v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8").v1());
-        assertEquals("v1", Tuple.v1(Tuple.of("v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8")));
-    }
-
-    @Test
-    public void v2_shouldReturnCorrectValue_whenCalledWithTuple8() {
-        assertEquals("v2", Tuple.of("v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8").v2());
-        assertEquals("v2", Tuple.v2(Tuple.of("v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8")));
-    }
-
-    @Test
-    public void v3_shouldReturnCorrectValue_whenCalledWithTuple8() {
-        assertEquals("v3", Tuple.of("v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8").v3());
-        assertEquals("v3", Tuple.v3(Tuple.of("v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8")));
-    }
-
-    @Test
-    public void v4_shouldReturnCorrectValue_whenCalledWithTuple8() {
-        assertEquals("v4", Tuple.of("v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8").v4());
-        assertEquals("v4", Tuple.v4(Tuple.of("v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8")));
-    }
-
-    @Test
-    public void v5_shouldReturnCorrectValue_whenCalledWithTuple8() {
-        assertEquals("v5", Tuple.of("v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8").v5());
-        assertEquals("v5", Tuple.v5(Tuple.of("v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8")));
-    }
-
-    @Test
-    public void v6_shouldReturnCorrectValue_whenCalledWithTuple8() {
-        assertEquals("v6", Tuple.of("v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8").v6());
-        assertEquals("v6", Tuple.v6(Tuple.of("v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8")));
-    }
-
-    @Test
-    public void v7_shouldReturnCorrectValue_whenCalledWithTuple8() {
-        assertEquals("v7", Tuple.of("v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8").v7());
-        assertEquals("v7", Tuple.v7(Tuple.of("v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8")));
-    }
-
-    @Test
-    public void v8_shouldReturnCorrectValue_whenCalledWithTuple8() {
-        assertEquals("v8", Tuple.of("v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8").v8());
-        assertEquals("v8", Tuple.v8(Tuple.of("v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8")));
-    }
-
-    @Test
-    public void v1_shouldReturnCorrectValue_whenCalledWithTuple9() {
-        assertEquals("v1", Tuple.of("v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8", "v9").v1());
-        assertEquals("v1", Tuple.v1(Tuple.of("v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8", "v9")));
-    }
-
-    @Test
-    public void v2_shouldReturnCorrectValue_whenCalledWithTuple9() {
-        assertEquals("v2", Tuple.of("v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8", "v9").v2());
-        assertEquals("v2", Tuple.v2(Tuple.of("v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8", "v9")));
-    }
-
-    @Test
-    public void v3_shouldReturnCorrectValue_whenCalledWithTuple9() {
-        assertEquals("v3", Tuple.of("v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8", "v9").v3());
-        assertEquals("v3", Tuple.v3(Tuple.of("v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8", "v9")));
-    }
-
-    @Test
-    public void v4_shouldReturnCorrectValue_whenCalledWithTuple9() {
-        assertEquals("v4", Tuple.of("v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8", "v9").v4());
-        assertEquals("v4", Tuple.v4(Tuple.of("v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8", "v9")));
-    }
-
-    @Test
-    public void v5_shouldReturnCorrectValue_whenCalledWithTuple9() {
-        assertEquals("v5", Tuple.of("v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8", "v9").v5());
-        assertEquals("v5", Tuple.v5(Tuple.of("v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8", "v9")));
-    }
-
-    @Test
-    public void v6_shouldReturnCorrectValue_whenCalledWithTuple9() {
-        assertEquals("v6", Tuple.of("v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8", "v9").v6());
-        assertEquals("v6", Tuple.v6(Tuple.of("v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8", "v9")));
-    }
-
-    @Test
-    public void v7_shouldReturnCorrectValue_whenCalledWithTuple9() {
-        assertEquals("v7", Tuple.of("v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8", "v9").v7());
-        assertEquals("v7", Tuple.v7(Tuple.of("v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8", "v9")));
-    }
-
-    @Test
-    public void v8_shouldReturnCorrectValue_whenCalledWithTuple9() {
-        assertEquals("v8", Tuple.of("v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8", "v9").v8());
-        assertEquals("v8", Tuple.v8(Tuple.of("v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8", "v9")));
-    }
-
-    @Test
-    public void v9_shouldReturnCorrectValue_whenCalledWithTuple9() {
-        assertEquals("v9", Tuple.of("v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8", "v9").v9());
-        assertEquals("v9", Tuple.v9(Tuple.of("v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8", "v9")));
-    }
-
-    @Test
-    public void v1_shouldReturnCorrectValue_whenCalledWithTuple10() {
-        assertEquals("v1", Tuple.of("v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8", "v9", "v10").v1());
-        assertEquals("v1", Tuple.v1(Tuple.of("v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8", "v9", "v10")));
-    }
-
-    @Test
-    public void v2_shouldReturnCorrectValue_whenCalledWithTuple10() {
-        assertEquals("v2", Tuple.of("v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8", "v9", "v10").v2());
-        assertEquals("v2", Tuple.v2(Tuple.of("v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8", "v9", "v10")));
-    }
-
-    @Test
-    public void v3_shouldReturnCorrectValue_whenCalledWithTuple10() {
-        assertEquals("v3", Tuple.of("v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8", "v9", "v10").v3());
-        assertEquals("v3", Tuple.v3(Tuple.of("v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8", "v9", "v10")));
-    }
-
-    @Test
-    public void v4_shouldReturnCorrectValue_whenCalledWithTuple10() {
-        assertEquals("v4", Tuple.of("v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8", "v9", "v10").v4());
-        assertEquals("v4", Tuple.v4(Tuple.of("v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8", "v9", "v10")));
-    }
-
-    @Test
-    public void v5_shouldReturnCorrectValue_whenCalledWithTuple10() {
-        assertEquals("v5", Tuple.of("v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8", "v9", "v10").v5());
-        assertEquals("v5", Tuple.v5(Tuple.of("v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8", "v9", "v10")));
-    }
-
-    @Test
-    public void v6_shouldReturnCorrectValue_whenCalledWithTuple10() {
-        assertEquals("v6", Tuple.of("v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8", "v9", "v10").v6());
-        assertEquals("v6", Tuple.v6(Tuple.of("v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8", "v9", "v10")));
-    }
-
-    @Test
-    public void v7_shouldReturnCorrectValue_whenCalledWithTuple10() {
-        assertEquals("v7", Tuple.of("v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8", "v9", "v10").v7());
-        assertEquals("v7", Tuple.v7(Tuple.of("v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8", "v9", "v10")));
+import org.junit.jupiter.api.Test;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.stream.Stream;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+class TupleTest {
+
+    @Test
+    void tuple1_operations() {
+        var t = Tuple.of("v1");
+        assertEquals("v1", t.v1());
+        assertEquals("v1", Tuple.v1(t));
+        assertEquals("[v1]", t.toString());
+        assertEquals(Tuple.of("v1"), t);
+        assertEquals(Tuple.of("v1").hashCode(), t.hashCode());
+        assertNotEquals(Tuple.of("x"), t);
+        assertEquals(Tuple.of("v1M"), t.mapV1(v -> v + "M"));
+        assertEquals(Tuple.of("v1", "v2"), t.append("v2"));
+        assertSame(t, t.reverse());
+        assertSame(t, Tuple.reverse(t));
+
+        assertEquals("v1!", t.map(v1 -> v1 + "!"));
+        assertEquals("v1!", Tuple.mapping((String v1) -> v1 + "!").apply(t));
+
+        var log = new ArrayList<String>();
+        Tuple.consuming((String v1) -> log.add(v1)).accept(t);
+        assertEquals(List.of("v1"), log);
+
+        assertTrue(Tuple.testing((String v1) -> "v1".equals(v1)).test(t));
+        assertFalse(Tuple.testing((String v1) -> "x".equals(v1)).test(t));
+
+        assertNull(Tuple.of(null).v1());
+        assertEquals("[null]", Tuple.of(null).toString());
+        assertThrows(NullPointerException.class, () -> t.mapV1(null));
+        assertThrows(NullPointerException.class, () -> t.map(null));
+        assertThrows(NullPointerException.class, () -> t.consume(null));
+        assertThrows(NullPointerException.class, () -> t.test(null));
+    }
+
+    @Test
+    void tuple2_operations() {
+        var t = Tuple.of("v1", "v2");
+        assertEquals("v1", t.v1());
+        assertEquals("v2", t.v2());
+        assertEquals("v1", Tuple.v1(t));
+        assertEquals("v2", Tuple.v2(t));
+        assertEquals("[v1, v2]", t.toString());
+        assertEquals(Tuple.of("v1M", "v2"), t.mapV1(v -> v + "M"));
+        assertEquals(Tuple.of("v1", "v2M"), t.mapV2(v -> v + "M"));
+        assertEquals(Tuple.of("v1", "v2", "v3"), t.append("v3"));
+        assertEquals(Tuple.of("v2", "v1"), t.reverse());
+        assertEquals(Tuple.of("v2", "v1"), Tuple.reverse(t));
+
+        assertEquals("v1v2", t.map((v1, v2) -> v1 + v2));
+        assertEquals("v1v2", Tuple.mapping((String v1, String v2) -> v1 + v2).apply(t));
+
+        var sb = new StringBuilder();
+        Tuple.consuming((String v1, String v2) -> sb.append(v1).append(v2)).accept(t);
+        assertEquals("v1v2", sb.toString());
+
+        assertTrue(Tuple.testing((String v1, String v2) -> "v1".equals(v1) && "v2".equals(v2)).test(t));
+        assertFalse(Tuple.testing((String v1, String v2) -> "x".equals(v1) || "x".equals(v2)).test(t));
+
+        assertEquals("[null, 2]", Tuple.of(null, 2).toString());
+        assertThrows(NullPointerException.class, () -> t.mapV1(null));
+        assertThrows(NullPointerException.class, () -> t.mapV2(null));
+        assertThrows(NullPointerException.class, () -> t.map(null));
+    }
+
+    @Test
+    void tuple3_operations() {
+        var t = Tuple.of("v1", "v2", "v3");
+        assertEquals("v1", Tuple.v1(t));
+        assertEquals("v2", Tuple.v2(t));
+        assertEquals("v3", Tuple.v3(t));
+        assertEquals("[v1, v2, v3]", t.toString());
+        assertEquals(Tuple.of("v1M", "v2", "v3"), t.mapV1(v -> v + "M"));
+        assertEquals(Tuple.of("v1", "v2M", "v3"), t.mapV2(v -> v + "M"));
+        assertEquals(Tuple.of("v1", "v2", "v3M"), t.mapV3(v -> v + "M"));
+        assertEquals(Tuple.of("v1", "v2", "v3", "v4"), t.append("v4"));
+        assertEquals(Tuple.of("v3", "v2", "v1"), Tuple.reverse(t));
+
+        assertEquals("v1v2v3", t.map((a, b, c) -> a + b + c));
+        assertEquals("v1v2v3", Tuple.mapping((String a, String b, String c) -> a + b + c).apply(t));
+
+        var sb = new StringBuilder();
+        Tuple.consuming((String a, String b, String c) -> sb.append(a).append(b).append(c)).accept(t);
+        assertEquals("v1v2v3", sb.toString());
+
+        assertTrue(Tuple.testing((String a, String b, String c) -> "v1".equals(a) && "v2".equals(b) && "v3".equals(c)).test(t));
+        assertFalse(Tuple.testing((String a, String b, String c) -> false).test(t));
+    }
+
+    @Test
+    void tuple4_operations() {
+        var t = Tuple.of("v1", "v2", "v3", "v4");
+        assertEquals("v1", Tuple.v1(t));
+        assertEquals("v2", Tuple.v2(t));
+        assertEquals("v3", Tuple.v3(t));
+        assertEquals("v4", Tuple.v4(t));
+        assertEquals("[v1, v2, v3, v4]", t.toString());
+        assertEquals(Tuple.of("v1M", "v2", "v3", "v4"), t.mapV1(v -> v + "M"));
+        assertEquals(Tuple.of("v1", "v2M", "v3", "v4"), t.mapV2(v -> v + "M"));
+        assertEquals(Tuple.of("v1", "v2", "v3M", "v4"), t.mapV3(v -> v + "M"));
+        assertEquals(Tuple.of("v1", "v2", "v3", "v4M"), t.mapV4(v -> v + "M"));
+        assertEquals(Tuple.of("v1", "v2", "v3", "v4", "v5"), t.append("v5"));
+        assertEquals(Tuple.of("v4", "v3", "v2", "v1"), Tuple.reverse(t));
+
+        assertEquals("v1v2v3v4", Tuple.mapping((String a, String b, String c, String d) -> a + b + c + d).apply(t));
+        var sb = new StringBuilder();
+        Tuple.consuming((String a, String b, String c, String d) -> sb.append(a).append(b).append(c).append(d)).accept(t);
+        assertEquals("v1v2v3v4", sb.toString());
+        assertTrue(Tuple.testing((String a, String b, String c, String d) -> "v4".equals(d)).test(t));
+        assertFalse(Tuple.testing((String a, String b, String c, String d) -> false).test(t));
+    }
+
+    @Test
+    void tuple5_operations() {
+        var t = Tuple.of("v1", "v2", "v3", "v4", "v5");
+        assertEquals("v1", Tuple.v1(t));
+        assertEquals("v2", Tuple.v2(t));
+        assertEquals("v3", Tuple.v3(t));
+        assertEquals("v4", Tuple.v4(t));
+        assertEquals("v5", Tuple.v5(t));
+        assertEquals("[v1, v2, v3, v4, v5]", t.toString());
+        assertEquals(Tuple.of("v1M", "v2", "v3", "v4", "v5"), t.mapV1(v -> v + "M"));
+        assertEquals(Tuple.of("v1", "v2M", "v3", "v4", "v5"), t.mapV2(v -> v + "M"));
+        assertEquals(Tuple.of("v1", "v2", "v3M", "v4", "v5"), t.mapV3(v -> v + "M"));
+        assertEquals(Tuple.of("v1", "v2", "v3", "v4M", "v5"), t.mapV4(v -> v + "M"));
+        assertEquals(Tuple.of("v1", "v2", "v3", "v4", "v5M"), t.mapV5(v -> v + "M"));
+        assertEquals(Tuple.of("v1", "v2", "v3", "v4", "v5", "v6"), t.append("v6"));
+        assertEquals(Tuple.of("v5", "v4", "v3", "v2", "v1"), Tuple.reverse(t));
+
+        assertEquals("v1v2v3v4v5", Tuple.mapping((String a, String b, String c, String d, String e) -> a + b + c + d + e).apply(t));
+        var sb = new StringBuilder();
+        Tuple.consuming((String a, String b, String c, String d, String e) -> sb.append(a).append(b).append(c).append(d).append(e)).accept(t);
+        assertEquals("v1v2v3v4v5", sb.toString());
+        assertTrue(Tuple.testing((String a, String b, String c, String d, String e) -> "v5".equals(e)).test(t));
+        assertFalse(Tuple.testing((String a, String b, String c, String d, String e) -> false).test(t));
+    }
+
+    @Test
+    void tuple6_operations() {
+        var t = Tuple.of("v1", "v2", "v3", "v4", "v5", "v6");
+        assertEquals("v1", Tuple.v1(t));
+        assertEquals("v2", Tuple.v2(t));
+        assertEquals("v3", Tuple.v3(t));
+        assertEquals("v4", Tuple.v4(t));
+        assertEquals("v5", Tuple.v5(t));
+        assertEquals("v6", Tuple.v6(t));
+        assertEquals("[v1, v2, v3, v4, v5, v6]", t.toString());
+        assertEquals(Tuple.of("v1M", "v2", "v3", "v4", "v5", "v6"), t.mapV1(v -> v + "M"));
+        assertEquals(Tuple.of("v1", "v2M", "v3", "v4", "v5", "v6"), t.mapV2(v -> v + "M"));
+        assertEquals(Tuple.of("v1", "v2", "v3M", "v4", "v5", "v6"), t.mapV3(v -> v + "M"));
+        assertEquals(Tuple.of("v1", "v2", "v3", "v4M", "v5", "v6"), t.mapV4(v -> v + "M"));
+        assertEquals(Tuple.of("v1", "v2", "v3", "v4", "v5M", "v6"), t.mapV5(v -> v + "M"));
+        assertEquals(Tuple.of("v1", "v2", "v3", "v4", "v5", "v6M"), t.mapV6(v -> v + "M"));
+        assertEquals(Tuple.of("v1", "v2", "v3", "v4", "v5", "v6", "v7"), t.append("v7"));
+        assertEquals(Tuple.of("v6", "v5", "v4", "v3", "v2", "v1"), Tuple.reverse(t));
+
+        assertEquals("v1v2v3v4v5v6", Tuple.mapping((String a, String b, String c, String d, String e, String f) -> a + b + c + d + e + f).apply(t));
+        var sb = new StringBuilder();
+        Tuple.consuming((String a, String b, String c, String d, String e, String f) -> sb.append(a).append(b).append(c).append(d).append(e).append(f)).accept(t);
+        assertEquals("v1v2v3v4v5v6", sb.toString());
+        assertTrue(Tuple.testing((String a, String b, String c, String d, String e, String f) -> "v6".equals(f)).test(t));
+        assertFalse(Tuple.testing((String a, String b, String c, String d, String e, String f) -> false).test(t));
+    }
+
+    @Test
+    void tuple7_operations() {
+        var t = Tuple.of("v1", "v2", "v3", "v4", "v5", "v6", "v7");
+        assertEquals("v1", Tuple.v1(t));
+        assertEquals("v2", Tuple.v2(t));
+        assertEquals("v3", Tuple.v3(t));
+        assertEquals("v4", Tuple.v4(t));
+        assertEquals("v5", Tuple.v5(t));
+        assertEquals("v6", Tuple.v6(t));
+        assertEquals("v7", Tuple.v7(t));
+        assertEquals("[v1, v2, v3, v4, v5, v6, v7]", t.toString());
+        assertEquals(Tuple.of("v1M", "v2", "v3", "v4", "v5", "v6", "v7"), t.mapV1(v -> v + "M"));
+        assertEquals(Tuple.of("v1", "v2M", "v3", "v4", "v5", "v6", "v7"), t.mapV2(v -> v + "M"));
+        assertEquals(Tuple.of("v1", "v2", "v3M", "v4", "v5", "v6", "v7"), t.mapV3(v -> v + "M"));
+        assertEquals(Tuple.of("v1", "v2", "v3", "v4M", "v5", "v6", "v7"), t.mapV4(v -> v + "M"));
+        assertEquals(Tuple.of("v1", "v2", "v3", "v4", "v5M", "v6", "v7"), t.mapV5(v -> v + "M"));
+        assertEquals(Tuple.of("v1", "v2", "v3", "v4", "v5", "v6M", "v7"), t.mapV6(v -> v + "M"));
+        assertEquals(Tuple.of("v1", "v2", "v3", "v4", "v5", "v6", "v7M"), t.mapV7(v -> v + "M"));
+        assertEquals(Tuple.of("v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8"), t.append("v8"));
+        assertEquals(Tuple.of("v7", "v6", "v5", "v4", "v3", "v2", "v1"), Tuple.reverse(t));
+
+        assertEquals("v1v2v3v4v5v6v7", Tuple.mapping((String a, String b, String c, String d, String e, String f, String g) -> a + b + c + d + e + f + g).apply(t));
+        var sb = new StringBuilder();
+        Tuple.consuming((String a, String b, String c, String d, String e, String f, String g) -> sb.append(a).append(b).append(c).append(d).append(e).append(f).append(g)).accept(t);
+        assertEquals("v1v2v3v4v5v6v7", sb.toString());
+        assertTrue(Tuple.testing((String a, String b, String c, String d, String e, String f, String g) -> "v7".equals(g)).test(t));
+        assertFalse(Tuple.testing((String a, String b, String c, String d, String e, String f, String g) -> false).test(t));
+    }
+
+    @Test
+    void tuple8_operations() {
+        var t = Tuple.of("v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8");
+        assertEquals("v1", Tuple.v1(t));
+        assertEquals("v2", Tuple.v2(t));
+        assertEquals("v3", Tuple.v3(t));
+        assertEquals("v4", Tuple.v4(t));
+        assertEquals("v5", Tuple.v5(t));
+        assertEquals("v6", Tuple.v6(t));
+        assertEquals("v7", Tuple.v7(t));
+        assertEquals("v8", Tuple.v8(t));
+        assertEquals("[v1, v2, v3, v4, v5, v6, v7, v8]", t.toString());
+        assertEquals(Tuple.of("v1M", "v2", "v3", "v4", "v5", "v6", "v7", "v8"), t.mapV1(v -> v + "M"));
+        assertEquals(Tuple.of("v1", "v2M", "v3", "v4", "v5", "v6", "v7", "v8"), t.mapV2(v -> v + "M"));
+        assertEquals(Tuple.of("v1", "v2", "v3M", "v4", "v5", "v6", "v7", "v8"), t.mapV3(v -> v + "M"));
+        assertEquals(Tuple.of("v1", "v2", "v3", "v4M", "v5", "v6", "v7", "v8"), t.mapV4(v -> v + "M"));
+        assertEquals(Tuple.of("v1", "v2", "v3", "v4", "v5M", "v6", "v7", "v8"), t.mapV5(v -> v + "M"));
+        assertEquals(Tuple.of("v1", "v2", "v3", "v4", "v5", "v6M", "v7", "v8"), t.mapV6(v -> v + "M"));
+        assertEquals(Tuple.of("v1", "v2", "v3", "v4", "v5", "v6", "v7M", "v8"), t.mapV7(v -> v + "M"));
+        assertEquals(Tuple.of("v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8M"), t.mapV8(v -> v + "M"));
+        assertEquals(Tuple.of("v8", "v7", "v6", "v5", "v4", "v3", "v2", "v1"), Tuple.reverse(t));
+
+        assertEquals("v1v2v3v4v5v6v7v8", Tuple.mapping((String a, String b, String c, String d, String e, String f, String g, String h) -> a + b + c + d + e + f + g + h).apply(t));
+        var sb = new StringBuilder();
+        Tuple.consuming((String a, String b, String c, String d, String e, String f, String g, String h) -> sb.append(a).append(b).append(c).append(d).append(e).append(f).append(g).append(h)).accept(t);
+        assertEquals("v1v2v3v4v5v6v7v8", sb.toString());
+        assertTrue(Tuple.testing((String a, String b, String c, String d, String e, String f, String g, String h) -> "v8".equals(h)).test(t));
+        assertFalse(Tuple.testing((String a, String b, String c, String d, String e, String f, String g, String h) -> false).test(t));
+    }
+
+    @Test
+    void sealedInterface_permitsTupleRecords() {
+        Tuple t = Tuple.of("hello", 42);
+        assertTrue(t instanceof Tuple.Tuple2<?, ?>);
+        var pair = (Tuple.Tuple2<?, ?>) t;
+        assertEquals("hello", pair.v1());
+        assertEquals(42, pair.v2());
+    }
+
+    @Test
+    void failFast_onNullFunctionalArguments() {
+        // Static adapters fail fast on construction (before any tuple is processed)
+        assertThrows(NullPointerException.class, () -> Tuple.mapping((Tuple.Tuple1.ValuesFunction<String, String>) null));
+        assertThrows(NullPointerException.class, () -> Tuple.mapping((Tuple.Tuple2.ValuesFunction<String, String, String>) null));
+        assertThrows(NullPointerException.class, () -> Tuple.mapping((Tuple.Tuple3.ValuesFunction<String, String, String, String>) null));
+        assertThrows(NullPointerException.class, () -> Tuple.mapping((Tuple.Tuple4.ValuesFunction<String, String, String, String, String>) null));
+        assertThrows(NullPointerException.class, () -> Tuple.mapping((Tuple.Tuple5.ValuesFunction<String, String, String, String, String, String>) null));
+        assertThrows(NullPointerException.class, () -> Tuple.mapping((Tuple.Tuple6.ValuesFunction<String, String, String, String, String, String, String>) null));
+        assertThrows(NullPointerException.class, () -> Tuple.mapping((Tuple.Tuple7.ValuesFunction<String, String, String, String, String, String, String, String>) null));
+        assertThrows(NullPointerException.class, () -> Tuple.mapping((Tuple.Tuple8.ValuesFunction<String, String, String, String, String, String, String, String, String>) null));
+
+        assertThrows(NullPointerException.class, () -> Tuple.consuming((Tuple.Tuple1.ValuesConsumer<String>) null));
+        assertThrows(NullPointerException.class, () -> Tuple.consuming((Tuple.Tuple2.ValuesConsumer<String, String>) null));
+        assertThrows(NullPointerException.class, () -> Tuple.consuming((Tuple.Tuple3.ValuesConsumer<String, String, String>) null));
+        assertThrows(NullPointerException.class, () -> Tuple.consuming((Tuple.Tuple4.ValuesConsumer<String, String, String, String>) null));
+        assertThrows(NullPointerException.class, () -> Tuple.consuming((Tuple.Tuple5.ValuesConsumer<String, String, String, String, String>) null));
+        assertThrows(NullPointerException.class, () -> Tuple.consuming((Tuple.Tuple6.ValuesConsumer<String, String, String, String, String, String>) null));
+        assertThrows(NullPointerException.class, () -> Tuple.consuming((Tuple.Tuple7.ValuesConsumer<String, String, String, String, String, String, String>) null));
+        assertThrows(NullPointerException.class, () -> Tuple.consuming((Tuple.Tuple8.ValuesConsumer<String, String, String, String, String, String, String, String>) null));
+
+        assertThrows(NullPointerException.class, () -> Tuple.testing((Tuple.Tuple1.ValuesPredicate<String>) null));
+        assertThrows(NullPointerException.class, () -> Tuple.testing((Tuple.Tuple2.ValuesPredicate<String, String>) null));
+        assertThrows(NullPointerException.class, () -> Tuple.testing((Tuple.Tuple3.ValuesPredicate<String, String, String>) null));
+        assertThrows(NullPointerException.class, () -> Tuple.testing((Tuple.Tuple4.ValuesPredicate<String, String, String, String>) null));
+        assertThrows(NullPointerException.class, () -> Tuple.testing((Tuple.Tuple5.ValuesPredicate<String, String, String, String, String>) null));
+        assertThrows(NullPointerException.class, () -> Tuple.testing((Tuple.Tuple6.ValuesPredicate<String, String, String, String, String, String>) null));
+        assertThrows(NullPointerException.class, () -> Tuple.testing((Tuple.Tuple7.ValuesPredicate<String, String, String, String, String, String, String>) null));
+        assertThrows(NullPointerException.class, () -> Tuple.testing((Tuple.Tuple8.ValuesPredicate<String, String, String, String, String, String, String, String>) null));
+        assertThrows(NullPointerException.class, () -> Tuple.testing(null, v -> true));
+        assertThrows(NullPointerException.class, () -> Stream.<Tuple.Tuple1<String>>empty().filter(Tuple.testing(Tuple::v1, null)));
+
+        // Instance methods fail fast on null
+        var t3 = Tuple.of("a", "b", "c");
+        assertThrows(NullPointerException.class, () -> t3.mapV1(null));
+        assertThrows(NullPointerException.class, () -> t3.mapV2(null));
+        assertThrows(NullPointerException.class, () -> t3.mapV3(null));
+        assertThrows(NullPointerException.class, () -> t3.map(null));
+        assertThrows(NullPointerException.class, () -> t3.consume(null));
+        assertThrows(NullPointerException.class, () -> t3.test(null));
     }
-
-    @Test
-    public void v8_shouldReturnCorrectValue_whenCalledWithTuple10() {
-        assertEquals("v8", Tuple.of("v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8", "v9", "v10").v8());
-        assertEquals("v8", Tuple.v8(Tuple.of("v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8", "v9", "v10")));
-    }
-
-    @Test
-    public void v9_shouldReturnCorrectValue_whenCalledWithTuple10() {
-        assertEquals("v9", Tuple.of("v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8", "v9", "v10").v9());
-        assertEquals("v9", Tuple.v9(Tuple.of("v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8", "v9", "v10")));
-    }
-
-    @Test
-    public void v10_shouldReturnCorrectValue_whenCalledWithTuple10() {
-        assertEquals("v10", Tuple.of("v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8", "v9", "v10").v10());
-        assertEquals("v10", Tuple.v10(Tuple.of("v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8", "v9", "v10")));
-    }
-
-    @Test
-    public void v1_shouldReturnCorrectValue_whenCalledWithTuple11() {
-        assertEquals("v1", Tuple.of("v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8", "v9", "v10", "v11").v1());
-        assertEquals("v1", Tuple.v1(Tuple.of("v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8", "v9", "v10", "v11")));
-    }
-
-    @Test
-    public void v2_shouldReturnCorrectValue_whenCalledWithTuple11() {
-        assertEquals("v2", Tuple.of("v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8", "v9", "v10", "v11").v2());
-        assertEquals("v2", Tuple.v2(Tuple.of("v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8", "v9", "v10", "v11")));
-    }
-
-    @Test
-    public void v3_shouldReturnCorrectValue_whenCalledWithTuple11() {
-        assertEquals("v3", Tuple.of("v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8", "v9", "v10", "v11").v3());
-        assertEquals("v3", Tuple.v3(Tuple.of("v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8", "v9", "v10", "v11")));
-    }
-
-    @Test
-    public void v4_shouldReturnCorrectValue_whenCalledWithTuple11() {
-        assertEquals("v4", Tuple.of("v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8", "v9", "v10", "v11").v4());
-        assertEquals("v4", Tuple.v4(Tuple.of("v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8", "v9", "v10", "v11")));
-    }
-
-    @Test
-    public void v5_shouldReturnCorrectValue_whenCalledWithTuple11() {
-        assertEquals("v5", Tuple.of("v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8", "v9", "v10", "v11").v5());
-        assertEquals("v5", Tuple.v5(Tuple.of("v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8", "v9", "v10", "v11")));
-    }
-
-    @Test
-    public void v6_shouldReturnCorrectValue_whenCalledWithTuple11() {
-        assertEquals("v6", Tuple.of("v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8", "v9", "v10", "v11").v6());
-        assertEquals("v6", Tuple.v6(Tuple.of("v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8", "v9", "v10", "v11")));
-    }
-
-    @Test
-    public void v7_shouldReturnCorrectValue_whenCalledWithTuple11() {
-        assertEquals("v7", Tuple.of("v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8", "v9", "v10", "v11").v7());
-        assertEquals("v7", Tuple.v7(Tuple.of("v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8", "v9", "v10", "v11")));
-    }
-
-    @Test
-    public void v8_shouldReturnCorrectValue_whenCalledWithTuple11() {
-        assertEquals("v8", Tuple.of("v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8", "v9", "v10", "v11").v8());
-        assertEquals("v8", Tuple.v8(Tuple.of("v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8", "v9", "v10", "v11")));
-    }
-
-    @Test
-    public void v9_shouldReturnCorrectValue_whenCalledWithTuple11() {
-        assertEquals("v9", Tuple.of("v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8", "v9", "v10", "v11").v9());
-        assertEquals("v9", Tuple.v9(Tuple.of("v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8", "v9", "v10", "v11")));
-    }
-
-    @Test
-    public void v10_shouldReturnCorrectValue_whenCalledWithTuple11() {
-        assertEquals("v10", Tuple.of("v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8", "v9", "v10", "v11").v10());
-        assertEquals("v10", Tuple.v10(Tuple.of("v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8", "v9", "v10", "v11")));
-    }
-
-    @Test
-    public void v11_shouldReturnCorrectValue_whenCalledWithTuple11() {
-        assertEquals("v11", Tuple.of("v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8", "v9", "v10", "v11").v11());
-        assertEquals("v11", Tuple.v11(Tuple.of("v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8", "v9", "v10", "v11")));
-    }
-
-    @Test
-    public void v1_shouldReturnCorrectValue_whenCalledWithTuple12() {
-        assertEquals("v1", Tuple.of("v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8", "v9", "v10", "v11", "v12").v1());
-        assertEquals("v1", Tuple.v1(Tuple.of("v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8", "v9", "v10", "v11", "v12")));
-    }
-
-    @Test
-    public void v2_shouldReturnCorrectValue_whenCalledWithTuple12() {
-        assertEquals("v2", Tuple.of("v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8", "v9", "v10", "v11", "v12").v2());
-        assertEquals("v2", Tuple.v2(Tuple.of("v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8", "v9", "v10", "v11", "v12")));
-    }
-
-    @Test
-    public void v3_shouldReturnCorrectValue_whenCalledWithTuple12() {
-        assertEquals("v3", Tuple.of("v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8", "v9", "v10", "v11", "v12").v3());
-        assertEquals("v3", Tuple.v3(Tuple.of("v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8", "v9", "v10", "v11", "v12")));
-    }
-
-    @Test
-    public void v4_shouldReturnCorrectValue_whenCalledWithTuple12() {
-        assertEquals("v4", Tuple.of("v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8", "v9", "v10", "v11", "v12").v4());
-        assertEquals("v4", Tuple.v4(Tuple.of("v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8", "v9", "v10", "v11", "v12")));
-    }
-
-    @Test
-    public void v5_shouldReturnCorrectValue_whenCalledWithTuple12() {
-        assertEquals("v5", Tuple.of("v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8", "v9", "v10", "v11", "v12").v5());
-        assertEquals("v5", Tuple.v5(Tuple.of("v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8", "v9", "v10", "v11", "v12")));
-    }
-
-    @Test
-    public void v6_shouldReturnCorrectValue_whenCalledWithTuple12() {
-        assertEquals("v6", Tuple.of("v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8", "v9", "v10", "v11", "v12").v6());
-        assertEquals("v6", Tuple.v6(Tuple.of("v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8", "v9", "v10", "v11", "v12")));
-    }
-
-    @Test
-    public void v7_shouldReturnCorrectValue_whenCalledWithTuple12() {
-        assertEquals("v7", Tuple.of("v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8", "v9", "v10", "v11", "v12").v7());
-        assertEquals("v7", Tuple.v7(Tuple.of("v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8", "v9", "v10", "v11", "v12")));
-    }
-
-    @Test
-    public void v8_shouldReturnCorrectValue_whenCalledWithTuple12() {
-        assertEquals("v8", Tuple.of("v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8", "v9", "v10", "v11", "v12").v8());
-        assertEquals("v8", Tuple.v8(Tuple.of("v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8", "v9", "v10", "v11", "v12")));
-    }
-
-    @Test
-    public void v9_shouldReturnCorrectValue_whenCalledWithTuple12() {
-        assertEquals("v9", Tuple.of("v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8", "v9", "v10", "v11", "v12").v9());
-        assertEquals("v9", Tuple.v9(Tuple.of("v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8", "v9", "v10", "v11", "v12")));
-    }
-
-    @Test
-    public void v10_shouldReturnCorrectValue_whenCalledWithTuple12() {
-        assertEquals("v10", Tuple.of("v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8", "v9", "v10", "v11", "v12").v10());
-        assertEquals("v10", Tuple.v10(Tuple.of("v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8", "v9", "v10", "v11", "v12")));
-    }
-
-    @Test
-    public void v11_shouldReturnCorrectValue_whenCalledWithTuple12() {
-        assertEquals("v11", Tuple.of("v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8", "v9", "v10", "v11", "v12").v11());
-        assertEquals("v11", Tuple.v11(Tuple.of("v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8", "v9", "v10", "v11", "v12")));
-    }
-
-    @Test
-    public void v12_shouldReturnCorrectValue_whenCalledWithTuple12() {
-        assertEquals("v12", Tuple.of("v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8", "v9", "v10", "v11", "v12").v12());
-        assertEquals("v12", Tuple.v12(Tuple.of("v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8", "v9", "v10", "v11", "v12")));
-    }
-
-    @Test
-    public void v1_shouldReturnCorrectValue_whenCalledWithTuple13() {
-        assertEquals("v1", Tuple.of("v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8", "v9", "v10", "v11", "v12", "v13").v1());
-        assertEquals("v1", Tuple.v1(Tuple.of("v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8", "v9", "v10", "v11", "v12", "v13")));
-    }
-
-    @Test
-    public void v2_shouldReturnCorrectValue_whenCalledWithTuple13() {
-        assertEquals("v2", Tuple.of("v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8", "v9", "v10", "v11", "v12", "v13").v2());
-        assertEquals("v2", Tuple.v2(Tuple.of("v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8", "v9", "v10", "v11", "v12", "v13")));
-    }
-
-    @Test
-    public void v3_shouldReturnCorrectValue_whenCalledWithTuple13() {
-        assertEquals("v3", Tuple.of("v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8", "v9", "v10", "v11", "v12", "v13").v3());
-        assertEquals("v3", Tuple.v3(Tuple.of("v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8", "v9", "v10", "v11", "v12", "v13")));
-    }
-
-    @Test
-    public void v4_shouldReturnCorrectValue_whenCalledWithTuple13() {
-        assertEquals("v4", Tuple.of("v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8", "v9", "v10", "v11", "v12", "v13").v4());
-        assertEquals("v4", Tuple.v4(Tuple.of("v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8", "v9", "v10", "v11", "v12", "v13")));
-    }
-
-    @Test
-    public void v5_shouldReturnCorrectValue_whenCalledWithTuple13() {
-        assertEquals("v5", Tuple.of("v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8", "v9", "v10", "v11", "v12", "v13").v5());
-        assertEquals("v5", Tuple.v5(Tuple.of("v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8", "v9", "v10", "v11", "v12", "v13")));
-    }
-
-    @Test
-    public void v6_shouldReturnCorrectValue_whenCalledWithTuple13() {
-        assertEquals("v6", Tuple.of("v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8", "v9", "v10", "v11", "v12", "v13").v6());
-        assertEquals("v6", Tuple.v6(Tuple.of("v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8", "v9", "v10", "v11", "v12", "v13")));
-    }
-
-    @Test
-    public void v7_shouldReturnCorrectValue_whenCalledWithTuple13() {
-        assertEquals("v7", Tuple.of("v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8", "v9", "v10", "v11", "v12", "v13").v7());
-        assertEquals("v7", Tuple.v7(Tuple.of("v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8", "v9", "v10", "v11", "v12", "v13")));
-    }
-
-    @Test
-    public void v8_shouldReturnCorrectValue_whenCalledWithTuple13() {
-        assertEquals("v8", Tuple.of("v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8", "v9", "v10", "v11", "v12", "v13").v8());
-        assertEquals("v8", Tuple.v8(Tuple.of("v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8", "v9", "v10", "v11", "v12", "v13")));
-    }
-
-    @Test
-    public void v9_shouldReturnCorrectValue_whenCalledWithTuple13() {
-        assertEquals("v9", Tuple.of("v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8", "v9", "v10", "v11", "v12", "v13").v9());
-        assertEquals("v9", Tuple.v9(Tuple.of("v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8", "v9", "v10", "v11", "v12", "v13")));
-    }
-
-    @Test
-    public void v10_shouldReturnCorrectValue_whenCalledWithTuple13() {
-        assertEquals("v10", Tuple.of("v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8", "v9", "v10", "v11", "v12", "v13").v10());
-        assertEquals("v10", Tuple.v10(Tuple.of("v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8", "v9", "v10", "v11", "v12", "v13")));
-    }
-
-    @Test
-    public void v11_shouldReturnCorrectValue_whenCalledWithTuple13() {
-        assertEquals("v11", Tuple.of("v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8", "v9", "v10", "v11", "v12", "v13").v11());
-        assertEquals("v11", Tuple.v11(Tuple.of("v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8", "v9", "v10", "v11", "v12", "v13")));
-    }
-
-    @Test
-    public void v12_shouldReturnCorrectValue_whenCalledWithTuple13() {
-        assertEquals("v12", Tuple.of("v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8", "v9", "v10", "v11", "v12", "v13").v12());
-        assertEquals("v12", Tuple.v12(Tuple.of("v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8", "v9", "v10", "v11", "v12", "v13")));
-    }
-
-    @Test
-    public void v13_shouldReturnCorrectValue_whenCalledWithTuple13() {
-        assertEquals("v13", Tuple.of("v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8", "v9", "v10", "v11", "v12", "v13").v13());
-        assertEquals("v13", Tuple.v13(Tuple.of("v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8", "v9", "v10", "v11", "v12", "v13")));
-    }
-
-    @Test
-    public void v1_shouldReturnCorrectValue_whenCalledWithTuple14() {
-        assertEquals("v1", Tuple.of("v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8", "v9", "v10", "v11", "v12", "v13", "v14").v1());
-        assertEquals("v1", Tuple.v1(Tuple.of("v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8", "v9", "v10", "v11", "v12", "v13", "v14")));
-    }
-
-    @Test
-    public void v2_shouldReturnCorrectValue_whenCalledWithTuple14() {
-        assertEquals("v2", Tuple.of("v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8", "v9", "v10", "v11", "v12", "v13", "v14").v2());
-        assertEquals("v2", Tuple.v2(Tuple.of("v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8", "v9", "v10", "v11", "v12", "v13", "v14")));
-    }
-
-    @Test
-    public void v3_shouldReturnCorrectValue_whenCalledWithTuple14() {
-        assertEquals("v3", Tuple.of("v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8", "v9", "v10", "v11", "v12", "v13", "v14").v3());
-        assertEquals("v3", Tuple.v3(Tuple.of("v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8", "v9", "v10", "v11", "v12", "v13", "v14")));
-    }
-
-    @Test
-    public void v4_shouldReturnCorrectValue_whenCalledWithTuple14() {
-        assertEquals("v4", Tuple.of("v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8", "v9", "v10", "v11", "v12", "v13", "v14").v4());
-        assertEquals("v4", Tuple.v4(Tuple.of("v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8", "v9", "v10", "v11", "v12", "v13", "v14")));
-    }
-
-    @Test
-    public void v5_shouldReturnCorrectValue_whenCalledWithTuple14() {
-        assertEquals("v5", Tuple.of("v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8", "v9", "v10", "v11", "v12", "v13", "v14").v5());
-        assertEquals("v5", Tuple.v5(Tuple.of("v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8", "v9", "v10", "v11", "v12", "v13", "v14")));
-    }
-
-    @Test
-    public void v6_shouldReturnCorrectValue_whenCalledWithTuple14() {
-        assertEquals("v6", Tuple.of("v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8", "v9", "v10", "v11", "v12", "v13", "v14").v6());
-        assertEquals("v6", Tuple.v6(Tuple.of("v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8", "v9", "v10", "v11", "v12", "v13", "v14")));
-    }
-
-    @Test
-    public void v7_shouldReturnCorrectValue_whenCalledWithTuple14() {
-        assertEquals("v7", Tuple.of("v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8", "v9", "v10", "v11", "v12", "v13", "v14").v7());
-        assertEquals("v7", Tuple.v7(Tuple.of("v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8", "v9", "v10", "v11", "v12", "v13", "v14")));
-    }
-
-    @Test
-    public void v8_shouldReturnCorrectValue_whenCalledWithTuple14() {
-        assertEquals("v8", Tuple.of("v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8", "v9", "v10", "v11", "v12", "v13", "v14").v8());
-        assertEquals("v8", Tuple.v8(Tuple.of("v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8", "v9", "v10", "v11", "v12", "v13", "v14")));
-    }
-
-    @Test
-    public void v9_shouldReturnCorrectValue_whenCalledWithTuple14() {
-        assertEquals("v9", Tuple.of("v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8", "v9", "v10", "v11", "v12", "v13", "v14").v9());
-        assertEquals("v9", Tuple.v9(Tuple.of("v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8", "v9", "v10", "v11", "v12", "v13", "v14")));
-    }
-
-    @Test
-    public void v10_shouldReturnCorrectValue_whenCalledWithTuple14() {
-        assertEquals("v10", Tuple.of("v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8", "v9", "v10", "v11", "v12", "v13", "v14").v10());
-        assertEquals("v10", Tuple.v10(Tuple.of("v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8", "v9", "v10", "v11", "v12", "v13", "v14")));
-    }
-
-    @Test
-    public void v11_shouldReturnCorrectValue_whenCalledWithTuple14() {
-        assertEquals("v11", Tuple.of("v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8", "v9", "v10", "v11", "v12", "v13", "v14").v11());
-        assertEquals("v11", Tuple.v11(Tuple.of("v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8", "v9", "v10", "v11", "v12", "v13", "v14")));
-    }
-
-    @Test
-    public void v12_shouldReturnCorrectValue_whenCalledWithTuple14() {
-        assertEquals("v12", Tuple.of("v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8", "v9", "v10", "v11", "v12", "v13", "v14").v12());
-        assertEquals("v12", Tuple.v12(Tuple.of("v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8", "v9", "v10", "v11", "v12", "v13", "v14")));
-    }
-
-    @Test
-    public void v13_shouldReturnCorrectValue_whenCalledWithTuple14() {
-        assertEquals("v13", Tuple.of("v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8", "v9", "v10", "v11", "v12", "v13", "v14").v13());
-        assertEquals("v13", Tuple.v13(Tuple.of("v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8", "v9", "v10", "v11", "v12", "v13", "v14")));
-    }
-
-    @Test
-    public void v14_shouldReturnCorrectValue_whenCalledWithTuple14() {
-        assertEquals("v14", Tuple.of("v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8", "v9", "v10", "v11", "v12", "v13", "v14").v14());
-        assertEquals("v14", Tuple.v14(Tuple.of("v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8", "v9", "v10", "v11", "v12", "v13", "v14")));
-    }
-
-    @Test
-    public void v1_shouldReturnCorrectValue_whenCalledWithTuple15() {
-        assertEquals("v1", Tuple.of("v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8", "v9", "v10", "v11", "v12", "v13", "v14", "v15").v1());
-        assertEquals("v1", Tuple.v1(Tuple.of("v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8", "v9", "v10", "v11", "v12", "v13", "v14", "v15")));
-    }
-
-    @Test
-    public void v2_shouldReturnCorrectValue_whenCalledWithTuple15() {
-        assertEquals("v2", Tuple.of("v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8", "v9", "v10", "v11", "v12", "v13", "v14", "v15").v2());
-        assertEquals("v2", Tuple.v2(Tuple.of("v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8", "v9", "v10", "v11", "v12", "v13", "v14", "v15")));
-    }
-
-    @Test
-    public void v3_shouldReturnCorrectValue_whenCalledWithTuple15() {
-        assertEquals("v3", Tuple.of("v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8", "v9", "v10", "v11", "v12", "v13", "v14", "v15").v3());
-        assertEquals("v3", Tuple.v3(Tuple.of("v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8", "v9", "v10", "v11", "v12", "v13", "v14", "v15")));
-    }
-
-    @Test
-    public void v4_shouldReturnCorrectValue_whenCalledWithTuple15() {
-        assertEquals("v4", Tuple.of("v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8", "v9", "v10", "v11", "v12", "v13", "v14", "v15").v4());
-        assertEquals("v4", Tuple.v4(Tuple.of("v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8", "v9", "v10", "v11", "v12", "v13", "v14", "v15")));
-    }
-
-    @Test
-    public void v5_shouldReturnCorrectValue_whenCalledWithTuple15() {
-        assertEquals("v5", Tuple.of("v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8", "v9", "v10", "v11", "v12", "v13", "v14", "v15").v5());
-        assertEquals("v5", Tuple.v5(Tuple.of("v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8", "v9", "v10", "v11", "v12", "v13", "v14", "v15")));
-    }
-
-    @Test
-    public void v6_shouldReturnCorrectValue_whenCalledWithTuple15() {
-        assertEquals("v6", Tuple.of("v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8", "v9", "v10", "v11", "v12", "v13", "v14", "v15").v6());
-        assertEquals("v6", Tuple.v6(Tuple.of("v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8", "v9", "v10", "v11", "v12", "v13", "v14", "v15")));
-    }
-
-    @Test
-    public void v7_shouldReturnCorrectValue_whenCalledWithTuple15() {
-        assertEquals("v7", Tuple.of("v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8", "v9", "v10", "v11", "v12", "v13", "v14", "v15").v7());
-        assertEquals("v7", Tuple.v7(Tuple.of("v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8", "v9", "v10", "v11", "v12", "v13", "v14", "v15")));
-    }
-
-    @Test
-    public void v8_shouldReturnCorrectValue_whenCalledWithTuple15() {
-        assertEquals("v8", Tuple.of("v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8", "v9", "v10", "v11", "v12", "v13", "v14", "v15").v8());
-        assertEquals("v8", Tuple.v8(Tuple.of("v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8", "v9", "v10", "v11", "v12", "v13", "v14", "v15")));
-    }
-
-    @Test
-    public void v9_shouldReturnCorrectValue_whenCalledWithTuple15() {
-        assertEquals("v9", Tuple.of("v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8", "v9", "v10", "v11", "v12", "v13", "v14", "v15").v9());
-        assertEquals("v9", Tuple.v9(Tuple.of("v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8", "v9", "v10", "v11", "v12", "v13", "v14", "v15")));
-    }
-
-    @Test
-    public void v10_shouldReturnCorrectValue_whenCalledWithTuple15() {
-        assertEquals("v10", Tuple.of("v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8", "v9", "v10", "v11", "v12", "v13", "v14", "v15").v10());
-        assertEquals("v10", Tuple.v10(Tuple.of("v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8", "v9", "v10", "v11", "v12", "v13", "v14", "v15")));
-    }
-
-    @Test
-    public void v11_shouldReturnCorrectValue_whenCalledWithTuple15() {
-        assertEquals("v11", Tuple.of("v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8", "v9", "v10", "v11", "v12", "v13", "v14", "v15").v11());
-        assertEquals("v11", Tuple.v11(Tuple.of("v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8", "v9", "v10", "v11", "v12", "v13", "v14", "v15")));
-    }
-
-    @Test
-    public void v12_shouldReturnCorrectValue_whenCalledWithTuple15() {
-        assertEquals("v12", Tuple.of("v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8", "v9", "v10", "v11", "v12", "v13", "v14", "v15").v12());
-        assertEquals("v12", Tuple.v12(Tuple.of("v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8", "v9", "v10", "v11", "v12", "v13", "v14", "v15")));
-    }
-
-    @Test
-    public void v13_shouldReturnCorrectValue_whenCalledWithTuple15() {
-        assertEquals("v13", Tuple.of("v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8", "v9", "v10", "v11", "v12", "v13", "v14", "v15").v13());
-        assertEquals("v13", Tuple.v13(Tuple.of("v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8", "v9", "v10", "v11", "v12", "v13", "v14", "v15")));
-    }
-
-    @Test
-    public void v14_shouldReturnCorrectValue_whenCalledWithTuple15() {
-        assertEquals("v14", Tuple.of("v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8", "v9", "v10", "v11", "v12", "v13", "v14", "v15").v14());
-        assertEquals("v14", Tuple.v14(Tuple.of("v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8", "v9", "v10", "v11", "v12", "v13", "v14", "v15")));
-    }
-
-    @Test
-    public void v15_shouldReturnCorrectValue_whenCalledWithTuple15() {
-        assertEquals("v15", Tuple.of("v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8", "v9", "v10", "v11", "v12", "v13", "v14", "v15").v15());
-        assertEquals("v15", Tuple.v15(Tuple.of("v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8", "v9", "v10", "v11", "v12", "v13", "v14", "v15")));
-    }
-
 }
