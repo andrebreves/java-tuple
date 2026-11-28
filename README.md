@@ -1,6 +1,10 @@
 # java-tuple
 
-[![Maven Central](https://maven-badges.herokuapp.com/maven-central/com.andrebreves/java-tuple/badge.svg)](https://maven-badges.herokuapp.com/maven-central/com.andrebreves/java-tuple)
+[![Maven Central](https://img.shields.io/maven-central/v/com.andrebreves/java-tuple)](https://central.sonatype.com/artifact/com.andrebreves/java-tuple)
+[![Java CI](https://github.com/andrebreves/java-tuple/actions/workflows/java-ci.yaml/badge.svg?branch=main)](https://github.com/andrebreves/java-tuple/actions/workflows/java-ci.yaml)
+[![Javadoc](https://javadoc.io/badge2/com.andrebreves/java-tuple/javadoc.svg)](https://javadoc.io/doc/com.andrebreves/java-tuple)
+[![Java](https://img.shields.io/badge/Java-17%2B-blue)](https://adoptium.net/)
+[![License](https://img.shields.io/github/license/andrebreves/java-tuple)](LICENSE)
 
 A lightweight, zero-dependency, Stream-friendly Tuple library for **Java 17+**.
 
