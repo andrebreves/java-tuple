@@ -12,12 +12,11 @@ A lightweight, zero-dependency, Stream-friendly Tuple library for **Java 17+**.
 
 ## Design Philosophy
 
-`java-tuple` 2.0 is built around four deliberate design principles:
+`java-tuple` 2.0 is built around two deliberate design principles:
 
-1. **Single entry point (`Tuple`)**: Import and reference only `Tuple`. Concrete types (`Tuple1`–`Tuple8`) are nested `record`s inside `public sealed interface Tuple` and are meant to stay out of sight via `var`, lambda type inference, and `Tuple::...` method references.
-2. **Ephemeral, local data only**: Tuples are intended strictly for transient intermediate transformations inside methods and Stream pipelines. For anything long-lived, domain-meaningful, or crossing method boundaries, materialize into a Java `record` (e.g., via `Tuple.mapping(MyRecord::new)`).
-3. **Symmetry across degrees 1–8**: Every polymorphic operation supports degrees 1 through 8 uniformly, so adding or removing a field mid-pipeline does not force rewrites downstream.
-4. **Modern Java, zero dependencies**: Built as a single public source file (`Tuple.java`) leveraging `sealed interface`, `record`, and `Collectors::teeing`, with no runtime dependencies.
+1. **Ephemeral, local data only**: Tuples are intended strictly for transient intermediate transformations inside methods and Stream pipelines. For anything long-lived, domain-meaningful, or crossing method boundaries, materialize into a Java `record` (e.g., via `Tuple.mapping(MyRecord::new)`).
+
+2. **Single entry point (`Tuple`)**: Import and reference only `Tuple`. Concrete types (`Tuple1`–`Tuple8`) are nested `record`s inside `public sealed interface Tuple` and are meant to stay out of sight via `var`, lambda type inference, and `Tuple::...` method references.
 
 ---
 
@@ -69,11 +68,11 @@ Item item = triple.map(Item::new);
 record UserRanking(String name, int score, int rank) {}
 
 List<UserRanking> topUsers = users.stream()
-    .map(Tuple.attaching(this::fetchScore))                                 // (user, score)
-    .map(Tuple.appending((user, score) -> computeRank(user, score)))  // (user, score, rank)
-    .filter(Tuple.testing(Tuple::v3, rank -> rank <= 10))              // filter by a single position
+    .map(Tuple.attaching(this::fetchScore))                          // (user, score)
+    .map(Tuple.appending((user, score) -> computeRank(user, score))) // (user, score, rank)
+    .filter(Tuple.testing(Tuple::v3, rank -> rank <= 10))            // filter by a single position
     .sorted(Comparator.comparing(Tuple::v2, Comparator.reverseOrder()))
-    .map(t -> t.mapV1(User::name))                                     // transform a single position
+    .map(t -> t.mapV1(User::name))                                   // transform a single position
     .map(Tuple.mapping(UserRanking::new))                            // tuple -> record
     .toList();
 ```
@@ -82,7 +81,7 @@ Expand nested collections while keeping the parent element:
 
 ```java
 var orderItems = orders.stream()
-    .flatMap(Tuple.flatAttaching(order -> order.items().stream()))          // (order, item)
+    .flatMap(Tuple.flatAttaching(order -> order.items().stream()))   // (order, item)
     .filter(Tuple.testing((order, item) -> item.quantity() > 0))
     .toList();
 ```
@@ -91,7 +90,7 @@ var orderItems = orders.stream()
 
 ```java
 var namesAndAges = users.stream()
-    .map(Tuple.projecting(User::name, User::age))                         // (name, age)
+    .map(Tuple.projecting(User::name, User::age))                    // (name, age)
     .toList();
 ```
 
