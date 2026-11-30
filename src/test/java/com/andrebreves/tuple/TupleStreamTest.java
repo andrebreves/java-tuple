@@ -430,5 +430,12 @@ class TupleStreamTest {
                 .map(Tuple::v3)
                 .toList();
         assertEquals(List.of("a:1"), mapped);
+
+        Tuple.Tuple2.ValuesFunction<Object, Object, Stream<String>> flatFormatter = (a, b) -> Stream.of(a + ":" + b);
+        var flatMapped = Stream.of(pair)
+                .flatMap(Tuple.flatAppending(flatFormatter))
+                .map(Tuple::v3)
+                .toList();
+        assertEquals(List.of("a:1"), flatMapped);
     }
 }

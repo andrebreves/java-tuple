@@ -1261,49 +1261,49 @@ public sealed interface Tuple {
 
     /** Returns a Function that computes a Stream of values from a {@link Tuple1} and appends each element. */
     static <T1, R> Function<Tuple1<T1>, Stream<Tuple2<T1, R>>> flatAppending(
-            Tuple1.ValuesFunction<T1, ? extends Stream<? extends R>> function) {
+            Tuple1.ValuesFunction<? super T1, ? extends Stream<? extends R>> function) {
         requireNonNull(function, "function");
         return tuple -> safeMap(tuple.map(function), tuple::append);
     }
 
     /** Returns a Function that computes a Stream of values from a {@link Tuple2} and appends each element. */
     static <T1, T2, R> Function<Tuple2<T1, T2>, Stream<Tuple3<T1, T2, R>>> flatAppending(
-            Tuple2.ValuesFunction<T1, T2, ? extends Stream<? extends R>> function) {
+            Tuple2.ValuesFunction<? super T1, ? super T2, ? extends Stream<? extends R>> function) {
         requireNonNull(function, "function");
         return tuple -> safeMap(tuple.map(function), tuple::append);
     }
 
     /** Returns a Function that computes a Stream of values from a {@link Tuple3} and appends each element. */
     static <T1, T2, T3, R> Function<Tuple3<T1, T2, T3>, Stream<Tuple4<T1, T2, T3, R>>> flatAppending(
-            Tuple3.ValuesFunction<T1, T2, T3, ? extends Stream<? extends R>> function) {
+            Tuple3.ValuesFunction<? super T1, ? super T2, ? super T3, ? extends Stream<? extends R>> function) {
         requireNonNull(function, "function");
         return tuple -> safeMap(tuple.map(function), tuple::append);
     }
 
     /** Returns a Function that computes a Stream of values from a {@link Tuple4} and appends each element. */
     static <T1, T2, T3, T4, R> Function<Tuple4<T1, T2, T3, T4>, Stream<Tuple5<T1, T2, T3, T4, R>>> flatAppending(
-            Tuple4.ValuesFunction<T1, T2, T3, T4, ? extends Stream<? extends R>> function) {
+            Tuple4.ValuesFunction<? super T1, ? super T2, ? super T3, ? super T4, ? extends Stream<? extends R>> function) {
         requireNonNull(function, "function");
         return tuple -> safeMap(tuple.map(function), tuple::append);
     }
 
     /** Returns a Function that computes a Stream of values from a {@link Tuple5} and appends each element. */
     static <T1, T2, T3, T4, T5, R> Function<Tuple5<T1, T2, T3, T4, T5>, Stream<Tuple6<T1, T2, T3, T4, T5, R>>> flatAppending(
-            Tuple5.ValuesFunction<T1, T2, T3, T4, T5, ? extends Stream<? extends R>> function) {
+            Tuple5.ValuesFunction<? super T1, ? super T2, ? super T3, ? super T4, ? super T5, ? extends Stream<? extends R>> function) {
         requireNonNull(function, "function");
         return tuple -> safeMap(tuple.map(function), tuple::append);
     }
 
     /** Returns a Function that computes a Stream of values from a {@link Tuple6} and appends each element. */
     static <T1, T2, T3, T4, T5, T6, R> Function<Tuple6<T1, T2, T3, T4, T5, T6>, Stream<Tuple7<T1, T2, T3, T4, T5, T6, R>>> flatAppending(
-            Tuple6.ValuesFunction<T1, T2, T3, T4, T5, T6, ? extends Stream<? extends R>> function) {
+            Tuple6.ValuesFunction<? super T1, ? super T2, ? super T3, ? super T4, ? super T5, ? super T6, ? extends Stream<? extends R>> function) {
         requireNonNull(function, "function");
         return tuple -> safeMap(tuple.map(function), tuple::append);
     }
 
     /** Returns a Function that computes a Stream of values from a {@link Tuple7} and appends each element. */
     static <T1, T2, T3, T4, T5, T6, T7, R> Function<Tuple7<T1, T2, T3, T4, T5, T6, T7>, Stream<Tuple8<T1, T2, T3, T4, T5, T6, T7, R>>> flatAppending(
-            Tuple7.ValuesFunction<T1, T2, T3, T4, T5, T6, T7, ? extends Stream<? extends R>> function) {
+            Tuple7.ValuesFunction<? super T1, ? super T2, ? super T3, ? super T4, ? super T5, ? super T6, ? super T7, ? extends Stream<? extends R>> function) {
         requireNonNull(function, "function");
         return tuple -> safeMap(tuple.map(function), tuple::append);
     }
