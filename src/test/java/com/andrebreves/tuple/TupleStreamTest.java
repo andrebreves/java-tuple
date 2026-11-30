@@ -336,11 +336,20 @@ class TupleStreamTest {
         assertThrows(NullPointerException.class, () -> Tuple.toMap(null, TreeMap::new));
         assertThrows(NullPointerException.class, () -> Tuple.toMap((a, b) -> a, null));
 
+        // zip(s1, null) and zip(s1, s2, null) must not consume earlier streams
+        var unconsumed1 = Stream.of("ok");
+        assertThrows(NullPointerException.class, () -> Tuple.zip(unconsumed1, null));
+        assertEquals(List.of("ok"), unconsumed1.toList());
+
+        var unconsumed2a = Stream.of("a");
+        var unconsumed2b = Stream.of(1);
+        assertThrows(NullPointerException.class, () -> Tuple.zip(unconsumed2a, unconsumed2b, null));
+        assertEquals(List.of("a"), unconsumed2a.toList());
+        assertEquals(List.of(1), unconsumed2b.toList());
+
         assertThrows(NullPointerException.class, () -> Tuple.zip(null, Stream.of(1)));
-        assertThrows(NullPointerException.class, () -> Tuple.zip(Stream.of(1), null));
         assertThrows(NullPointerException.class, () -> Tuple.zip(null, Stream.of(1), Stream.of(2)));
         assertThrows(NullPointerException.class, () -> Tuple.zip(Stream.of(1), null, Stream.of(2)));
-        assertThrows(NullPointerException.class, () -> Tuple.zip(Stream.of(1), Stream.of(2), null));
 
         var count = Collectors.counting();
         assertThrows(NullPointerException.class, () -> Tuple.collecting(null));
@@ -400,5 +409,26 @@ class TupleStreamTest {
         assertFalse(spZip3Unknown.hasCharacteristics(Spliterator.SIZED));
         assertEquals(Long.MAX_VALUE, spZip3Unknown.estimateSize());
         assertFalse(Tuple.zip(set3.stream(), Stream.iterate(0, n -> n + 1), set4.stream()).spliterator().hasCharacteristics(Spliterator.SIZED));
+    }
+
+    @Test
+    void pecsWildcards_acceptSupertypeFunctionalVariables() {
+        Tuple.Tuple2.ValuesFunction<Object, Object, String> formatter = (a, b) -> a + ":" + b;
+        Tuple.Tuple2.ValuesPredicate<Object, Object> nonNullBoth = (a, b) -> a != null && b != null;
+        var log = new StringBuilder();
+        Tuple.Tuple2.ValuesConsumer<Object, Object> recorder = (a, b) -> log.append(a).append('=').append(b);
+
+        var pair = Tuple.of("a", 1);
+        assertEquals("a:1", pair.map(formatter));
+        assertTrue(pair.test(nonNullBoth));
+        pair.consume(recorder);
+        assertEquals("a=1", log.toString());
+
+        var mapped = Stream.of(pair)
+                .filter(Tuple.testing(nonNullBoth))
+                .map(Tuple.appending(formatter))
+                .map(Tuple::v3)
+                .toList();
+        assertEquals(List.of("a:1"), mapped);
     }
 }

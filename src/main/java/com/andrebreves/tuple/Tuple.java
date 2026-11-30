@@ -95,17 +95,17 @@ public sealed interface Tuple {
         }
 
         /** Maps the value of this Tuple using the given function. */
-        public <R> R map(ValuesFunction<T1, R> function) {
+        public <R> R map(ValuesFunction<? super T1, ? extends R> function) {
             return requireNonNull(function, "function").apply(v1);
         }
 
         /** Consumes the value(s) of this Tuple using the given consumer. */
-        public void consume(ValuesConsumer<T1> consumer) {
+        public void consume(ValuesConsumer<? super T1> consumer) {
             requireNonNull(consumer, "consumer").accept(v1);
         }
 
         /** Tests the value(s) of this Tuple using the given predicate. */
-        public boolean test(ValuesPredicate<T1> predicate) {
+        public boolean test(ValuesPredicate<? super T1> predicate) {
             return requireNonNull(predicate, "predicate").test(v1);
         }
     }
@@ -167,17 +167,17 @@ public sealed interface Tuple {
         }
 
         /** Maps the values of this Tuple using the given function. */
-        public <R> R map(ValuesFunction<T1, T2, R> function) {
+        public <R> R map(ValuesFunction<? super T1, ? super T2, ? extends R> function) {
             return requireNonNull(function, "function").apply(v1, v2);
         }
 
         /** Consumes the value(s) of this Tuple using the given consumer. */
-        public void consume(ValuesConsumer<T1, T2> consumer) {
+        public void consume(ValuesConsumer<? super T1, ? super T2> consumer) {
             requireNonNull(consumer, "consumer").accept(v1, v2);
         }
 
         /** Tests the value(s) of this Tuple using the given predicate. */
-        public boolean test(ValuesPredicate<T1, T2> predicate) {
+        public boolean test(ValuesPredicate<? super T1, ? super T2> predicate) {
             return requireNonNull(predicate, "predicate").test(v1, v2);
         }
     }
@@ -246,17 +246,17 @@ public sealed interface Tuple {
         }
 
         /** Maps the values of this Tuple using the given function. */
-        public <R> R map(ValuesFunction<T1, T2, T3, R> function) {
+        public <R> R map(ValuesFunction<? super T1, ? super T2, ? super T3, ? extends R> function) {
             return requireNonNull(function, "function").apply(v1, v2, v3);
         }
 
         /** Consumes the value(s) of this Tuple using the given consumer. */
-        public void consume(ValuesConsumer<T1, T2, T3> consumer) {
+        public void consume(ValuesConsumer<? super T1, ? super T2, ? super T3> consumer) {
             requireNonNull(consumer, "consumer").accept(v1, v2, v3);
         }
 
         /** Tests the value(s) of this Tuple using the given predicate. */
-        public boolean test(ValuesPredicate<T1, T2, T3> predicate) {
+        public boolean test(ValuesPredicate<? super T1, ? super T2, ? super T3> predicate) {
             return requireNonNull(predicate, "predicate").test(v1, v2, v3);
         }
     }
@@ -332,17 +332,17 @@ public sealed interface Tuple {
         }
 
         /** Maps the values of this Tuple using the given function. */
-        public <R> R map(ValuesFunction<T1, T2, T3, T4, R> function) {
+        public <R> R map(ValuesFunction<? super T1, ? super T2, ? super T3, ? super T4, ? extends R> function) {
             return requireNonNull(function, "function").apply(v1, v2, v3, v4);
         }
 
         /** Consumes the value(s) of this Tuple using the given consumer. */
-        public void consume(ValuesConsumer<T1, T2, T3, T4> consumer) {
+        public void consume(ValuesConsumer<? super T1, ? super T2, ? super T3, ? super T4> consumer) {
             requireNonNull(consumer, "consumer").accept(v1, v2, v3, v4);
         }
 
         /** Tests the value(s) of this Tuple using the given predicate. */
-        public boolean test(ValuesPredicate<T1, T2, T3, T4> predicate) {
+        public boolean test(ValuesPredicate<? super T1, ? super T2, ? super T3, ? super T4> predicate) {
             return requireNonNull(predicate, "predicate").test(v1, v2, v3, v4);
         }
     }
@@ -425,17 +425,17 @@ public sealed interface Tuple {
         }
 
         /** Maps the values of this Tuple using the given function. */
-        public <R> R map(ValuesFunction<T1, T2, T3, T4, T5, R> function) {
+        public <R> R map(ValuesFunction<? super T1, ? super T2, ? super T3, ? super T4, ? super T5, ? extends R> function) {
             return requireNonNull(function, "function").apply(v1, v2, v3, v4, v5);
         }
 
         /** Consumes the value(s) of this Tuple using the given consumer. */
-        public void consume(ValuesConsumer<T1, T2, T3, T4, T5> consumer) {
+        public void consume(ValuesConsumer<? super T1, ? super T2, ? super T3, ? super T4, ? super T5> consumer) {
             requireNonNull(consumer, "consumer").accept(v1, v2, v3, v4, v5);
         }
 
         /** Tests the value(s) of this Tuple using the given predicate. */
-        public boolean test(ValuesPredicate<T1, T2, T3, T4, T5> predicate) {
+        public boolean test(ValuesPredicate<? super T1, ? super T2, ? super T3, ? super T4, ? super T5> predicate) {
             return requireNonNull(predicate, "predicate").test(v1, v2, v3, v4, v5);
         }
     }
@@ -525,17 +525,17 @@ public sealed interface Tuple {
         }
 
         /** Maps the values of this Tuple using the given function. */
-        public <R> R map(ValuesFunction<T1, T2, T3, T4, T5, T6, R> function) {
+        public <R> R map(ValuesFunction<? super T1, ? super T2, ? super T3, ? super T4, ? super T5, ? super T6, ? extends R> function) {
             return requireNonNull(function, "function").apply(v1, v2, v3, v4, v5, v6);
         }
 
         /** Consumes the value(s) of this Tuple using the given consumer. */
-        public void consume(ValuesConsumer<T1, T2, T3, T4, T5, T6> consumer) {
+        public void consume(ValuesConsumer<? super T1, ? super T2, ? super T3, ? super T4, ? super T5, ? super T6> consumer) {
             requireNonNull(consumer, "consumer").accept(v1, v2, v3, v4, v5, v6);
         }
 
         /** Tests the value(s) of this Tuple using the given predicate. */
-        public boolean test(ValuesPredicate<T1, T2, T3, T4, T5, T6> predicate) {
+        public boolean test(ValuesPredicate<? super T1, ? super T2, ? super T3, ? super T4, ? super T5, ? super T6> predicate) {
             return requireNonNull(predicate, "predicate").test(v1, v2, v3, v4, v5, v6);
         }
     }
@@ -632,17 +632,17 @@ public sealed interface Tuple {
         }
 
         /** Maps the values of this Tuple using the given function. */
-        public <R> R map(ValuesFunction<T1, T2, T3, T4, T5, T6, T7, R> function) {
+        public <R> R map(ValuesFunction<? super T1, ? super T2, ? super T3, ? super T4, ? super T5, ? super T6, ? super T7, ? extends R> function) {
             return requireNonNull(function, "function").apply(v1, v2, v3, v4, v5, v6, v7);
         }
 
         /** Consumes the value(s) of this Tuple using the given consumer. */
-        public void consume(ValuesConsumer<T1, T2, T3, T4, T5, T6, T7> consumer) {
+        public void consume(ValuesConsumer<? super T1, ? super T2, ? super T3, ? super T4, ? super T5, ? super T6, ? super T7> consumer) {
             requireNonNull(consumer, "consumer").accept(v1, v2, v3, v4, v5, v6, v7);
         }
 
         /** Tests the value(s) of this Tuple using the given predicate. */
-        public boolean test(ValuesPredicate<T1, T2, T3, T4, T5, T6, T7> predicate) {
+        public boolean test(ValuesPredicate<? super T1, ? super T2, ? super T3, ? super T4, ? super T5, ? super T6, ? super T7> predicate) {
             return requireNonNull(predicate, "predicate").test(v1, v2, v3, v4, v5, v6, v7);
         }
     }
@@ -741,17 +741,17 @@ public sealed interface Tuple {
         }
 
         /** Maps the values of this Tuple using the given function. */
-        public <R> R map(ValuesFunction<T1, T2, T3, T4, T5, T6, T7, T8, R> function) {
+        public <R> R map(ValuesFunction<? super T1, ? super T2, ? super T3, ? super T4, ? super T5, ? super T6, ? super T7, ? super T8, ? extends R> function) {
             return requireNonNull(function, "function").apply(v1, v2, v3, v4, v5, v6, v7, v8);
         }
 
         /** Consumes the value(s) of this Tuple using the given consumer. */
-        public void consume(ValuesConsumer<T1, T2, T3, T4, T5, T6, T7, T8> consumer) {
+        public void consume(ValuesConsumer<? super T1, ? super T2, ? super T3, ? super T4, ? super T5, ? super T6, ? super T7, ? super T8> consumer) {
             requireNonNull(consumer, "consumer").accept(v1, v2, v3, v4, v5, v6, v7, v8);
         }
 
         /** Tests the value(s) of this Tuple using the given predicate. */
-        public boolean test(ValuesPredicate<T1, T2, T3, T4, T5, T6, T7, T8> predicate) {
+        public boolean test(ValuesPredicate<? super T1, ? super T2, ? super T3, ? super T4, ? super T5, ? super T6, ? super T7, ? super T8> predicate) {
             return requireNonNull(predicate, "predicate").test(v1, v2, v3, v4, v5, v6, v7, v8);
         }
     }
@@ -1063,145 +1063,145 @@ public sealed interface Tuple {
     // -------------------------------------------------------------------------
 
     /** Returns a Consumer that consumes the value of a {@link Tuple1}. */
-    static <T1> Consumer<Tuple1<T1>> consuming(Tuple1.ValuesConsumer<T1> consumer) {
+    static <T1> Consumer<Tuple1<T1>> consuming(Tuple1.ValuesConsumer<? super T1> consumer) {
         requireNonNull(consumer, "consumer");
         return tuple -> tuple.consume(consumer);
     }
 
     /** Returns a Consumer that consumes the values of a {@link Tuple2}. */
-    static <T1, T2> Consumer<Tuple2<T1, T2>> consuming(Tuple2.ValuesConsumer<T1, T2> consumer) {
+    static <T1, T2> Consumer<Tuple2<T1, T2>> consuming(Tuple2.ValuesConsumer<? super T1, ? super T2> consumer) {
         requireNonNull(consumer, "consumer");
         return tuple -> tuple.consume(consumer);
     }
 
     /** Returns a Consumer that consumes the values of a {@link Tuple3}. */
-    static <T1, T2, T3> Consumer<Tuple3<T1, T2, T3>> consuming(Tuple3.ValuesConsumer<T1, T2, T3> consumer) {
+    static <T1, T2, T3> Consumer<Tuple3<T1, T2, T3>> consuming(Tuple3.ValuesConsumer<? super T1, ? super T2, ? super T3> consumer) {
         requireNonNull(consumer, "consumer");
         return tuple -> tuple.consume(consumer);
     }
 
     /** Returns a Consumer that consumes the values of a {@link Tuple4}. */
-    static <T1, T2, T3, T4> Consumer<Tuple4<T1, T2, T3, T4>> consuming(Tuple4.ValuesConsumer<T1, T2, T3, T4> consumer) {
+    static <T1, T2, T3, T4> Consumer<Tuple4<T1, T2, T3, T4>> consuming(Tuple4.ValuesConsumer<? super T1, ? super T2, ? super T3, ? super T4> consumer) {
         requireNonNull(consumer, "consumer");
         return tuple -> tuple.consume(consumer);
     }
 
     /** Returns a Consumer that consumes the values of a {@link Tuple5}. */
-    static <T1, T2, T3, T4, T5> Consumer<Tuple5<T1, T2, T3, T4, T5>> consuming(Tuple5.ValuesConsumer<T1, T2, T3, T4, T5> consumer) {
+    static <T1, T2, T3, T4, T5> Consumer<Tuple5<T1, T2, T3, T4, T5>> consuming(Tuple5.ValuesConsumer<? super T1, ? super T2, ? super T3, ? super T4, ? super T5> consumer) {
         requireNonNull(consumer, "consumer");
         return tuple -> tuple.consume(consumer);
     }
 
     /** Returns a Consumer that consumes the values of a {@link Tuple6}. */
-    static <T1, T2, T3, T4, T5, T6> Consumer<Tuple6<T1, T2, T3, T4, T5, T6>> consuming(Tuple6.ValuesConsumer<T1, T2, T3, T4, T5, T6> consumer) {
+    static <T1, T2, T3, T4, T5, T6> Consumer<Tuple6<T1, T2, T3, T4, T5, T6>> consuming(Tuple6.ValuesConsumer<? super T1, ? super T2, ? super T3, ? super T4, ? super T5, ? super T6> consumer) {
         requireNonNull(consumer, "consumer");
         return tuple -> tuple.consume(consumer);
     }
 
     /** Returns a Consumer that consumes the values of a {@link Tuple7}. */
-    static <T1, T2, T3, T4, T5, T6, T7> Consumer<Tuple7<T1, T2, T3, T4, T5, T6, T7>> consuming(Tuple7.ValuesConsumer<T1, T2, T3, T4, T5, T6, T7> consumer) {
+    static <T1, T2, T3, T4, T5, T6, T7> Consumer<Tuple7<T1, T2, T3, T4, T5, T6, T7>> consuming(Tuple7.ValuesConsumer<? super T1, ? super T2, ? super T3, ? super T4, ? super T5, ? super T6, ? super T7> consumer) {
         requireNonNull(consumer, "consumer");
         return tuple -> tuple.consume(consumer);
     }
 
     /** Returns a Consumer that consumes the values of a {@link Tuple8}. */
-    static <T1, T2, T3, T4, T5, T6, T7, T8> Consumer<Tuple8<T1, T2, T3, T4, T5, T6, T7, T8>> consuming(Tuple8.ValuesConsumer<T1, T2, T3, T4, T5, T6, T7, T8> consumer) {
+    static <T1, T2, T3, T4, T5, T6, T7, T8> Consumer<Tuple8<T1, T2, T3, T4, T5, T6, T7, T8>> consuming(Tuple8.ValuesConsumer<? super T1, ? super T2, ? super T3, ? super T4, ? super T5, ? super T6, ? super T7, ? super T8> consumer) {
         requireNonNull(consumer, "consumer");
         return tuple -> tuple.consume(consumer);
     }
 
     /** Returns a Function that maps the value of a {@link Tuple1}. */
-    static <T1, R> Function<Tuple1<T1>, R> mapping(Tuple1.ValuesFunction<T1, R> function) {
+    static <T1, R> Function<Tuple1<T1>, R> mapping(Tuple1.ValuesFunction<? super T1, ? extends R> function) {
         requireNonNull(function, "function");
         return tuple -> tuple.map(function);
     }
 
     /** Returns a Function that maps the values of a {@link Tuple2}. */
-    static <T1, T2, R> Function<Tuple2<T1, T2>, R> mapping(Tuple2.ValuesFunction<T1, T2, R> function) {
+    static <T1, T2, R> Function<Tuple2<T1, T2>, R> mapping(Tuple2.ValuesFunction<? super T1, ? super T2, ? extends R> function) {
         requireNonNull(function, "function");
         return tuple -> tuple.map(function);
     }
 
     /** Returns a Function that maps the values of a {@link Tuple3}. */
-    static <T1, T2, T3, R> Function<Tuple3<T1, T2, T3>, R> mapping(Tuple3.ValuesFunction<T1, T2, T3, R> function) {
+    static <T1, T2, T3, R> Function<Tuple3<T1, T2, T3>, R> mapping(Tuple3.ValuesFunction<? super T1, ? super T2, ? super T3, ? extends R> function) {
         requireNonNull(function, "function");
         return tuple -> tuple.map(function);
     }
 
     /** Returns a Function that maps the values of a {@link Tuple4}. */
-    static <T1, T2, T3, T4, R> Function<Tuple4<T1, T2, T3, T4>, R> mapping(Tuple4.ValuesFunction<T1, T2, T3, T4, R> function) {
+    static <T1, T2, T3, T4, R> Function<Tuple4<T1, T2, T3, T4>, R> mapping(Tuple4.ValuesFunction<? super T1, ? super T2, ? super T3, ? super T4, ? extends R> function) {
         requireNonNull(function, "function");
         return tuple -> tuple.map(function);
     }
 
     /** Returns a Function that maps the values of a {@link Tuple5}. */
-    static <T1, T2, T3, T4, T5, R> Function<Tuple5<T1, T2, T3, T4, T5>, R> mapping(Tuple5.ValuesFunction<T1, T2, T3, T4, T5, R> function) {
+    static <T1, T2, T3, T4, T5, R> Function<Tuple5<T1, T2, T3, T4, T5>, R> mapping(Tuple5.ValuesFunction<? super T1, ? super T2, ? super T3, ? super T4, ? super T5, ? extends R> function) {
         requireNonNull(function, "function");
         return tuple -> tuple.map(function);
     }
 
     /** Returns a Function that maps the values of a {@link Tuple6}. */
-    static <T1, T2, T3, T4, T5, T6, R> Function<Tuple6<T1, T2, T3, T4, T5, T6>, R> mapping(Tuple6.ValuesFunction<T1, T2, T3, T4, T5, T6, R> function) {
+    static <T1, T2, T3, T4, T5, T6, R> Function<Tuple6<T1, T2, T3, T4, T5, T6>, R> mapping(Tuple6.ValuesFunction<? super T1, ? super T2, ? super T3, ? super T4, ? super T5, ? super T6, ? extends R> function) {
         requireNonNull(function, "function");
         return tuple -> tuple.map(function);
     }
 
     /** Returns a Function that maps the values of a {@link Tuple7}. */
-    static <T1, T2, T3, T4, T5, T6, T7, R> Function<Tuple7<T1, T2, T3, T4, T5, T6, T7>, R> mapping(Tuple7.ValuesFunction<T1, T2, T3, T4, T5, T6, T7, R> function) {
+    static <T1, T2, T3, T4, T5, T6, T7, R> Function<Tuple7<T1, T2, T3, T4, T5, T6, T7>, R> mapping(Tuple7.ValuesFunction<? super T1, ? super T2, ? super T3, ? super T4, ? super T5, ? super T6, ? super T7, ? extends R> function) {
         requireNonNull(function, "function");
         return tuple -> tuple.map(function);
     }
 
     /** Returns a Function that maps the values of a {@link Tuple8}. */
-    static <T1, T2, T3, T4, T5, T6, T7, T8, R> Function<Tuple8<T1, T2, T3, T4, T5, T6, T7, T8>, R> mapping(Tuple8.ValuesFunction<T1, T2, T3, T4, T5, T6, T7, T8, R> function) {
+    static <T1, T2, T3, T4, T5, T6, T7, T8, R> Function<Tuple8<T1, T2, T3, T4, T5, T6, T7, T8>, R> mapping(Tuple8.ValuesFunction<? super T1, ? super T2, ? super T3, ? super T4, ? super T5, ? super T6, ? super T7, ? super T8, ? extends R> function) {
         requireNonNull(function, "function");
         return tuple -> tuple.map(function);
     }
 
     /** Returns a Predicate that tests the value of a {@link Tuple1}. */
-    static <T1> Predicate<Tuple1<T1>> testing(Tuple1.ValuesPredicate<T1> predicate) {
+    static <T1> Predicate<Tuple1<T1>> testing(Tuple1.ValuesPredicate<? super T1> predicate) {
         requireNonNull(predicate, "predicate");
         return tuple -> tuple.test(predicate);
     }
 
     /** Returns a Predicate that tests the values of a {@link Tuple2}. */
-    static <T1, T2> Predicate<Tuple2<T1, T2>> testing(Tuple2.ValuesPredicate<T1, T2> predicate) {
+    static <T1, T2> Predicate<Tuple2<T1, T2>> testing(Tuple2.ValuesPredicate<? super T1, ? super T2> predicate) {
         requireNonNull(predicate, "predicate");
         return tuple -> tuple.test(predicate);
     }
 
     /** Returns a Predicate that tests the values of a {@link Tuple3}. */
-    static <T1, T2, T3> Predicate<Tuple3<T1, T2, T3>> testing(Tuple3.ValuesPredicate<T1, T2, T3> predicate) {
+    static <T1, T2, T3> Predicate<Tuple3<T1, T2, T3>> testing(Tuple3.ValuesPredicate<? super T1, ? super T2, ? super T3> predicate) {
         requireNonNull(predicate, "predicate");
         return tuple -> tuple.test(predicate);
     }
 
     /** Returns a Predicate that tests the values of a {@link Tuple4}. */
-    static <T1, T2, T3, T4> Predicate<Tuple4<T1, T2, T3, T4>> testing(Tuple4.ValuesPredicate<T1, T2, T3, T4> predicate) {
+    static <T1, T2, T3, T4> Predicate<Tuple4<T1, T2, T3, T4>> testing(Tuple4.ValuesPredicate<? super T1, ? super T2, ? super T3, ? super T4> predicate) {
         requireNonNull(predicate, "predicate");
         return tuple -> tuple.test(predicate);
     }
 
     /** Returns a Predicate that tests the values of a {@link Tuple5}. */
-    static <T1, T2, T3, T4, T5> Predicate<Tuple5<T1, T2, T3, T4, T5>> testing(Tuple5.ValuesPredicate<T1, T2, T3, T4, T5> predicate) {
+    static <T1, T2, T3, T4, T5> Predicate<Tuple5<T1, T2, T3, T4, T5>> testing(Tuple5.ValuesPredicate<? super T1, ? super T2, ? super T3, ? super T4, ? super T5> predicate) {
         requireNonNull(predicate, "predicate");
         return tuple -> tuple.test(predicate);
     }
 
     /** Returns a Predicate that tests the values of a {@link Tuple6}. */
-    static <T1, T2, T3, T4, T5, T6> Predicate<Tuple6<T1, T2, T3, T4, T5, T6>> testing(Tuple6.ValuesPredicate<T1, T2, T3, T4, T5, T6> predicate) {
+    static <T1, T2, T3, T4, T5, T6> Predicate<Tuple6<T1, T2, T3, T4, T5, T6>> testing(Tuple6.ValuesPredicate<? super T1, ? super T2, ? super T3, ? super T4, ? super T5, ? super T6> predicate) {
         requireNonNull(predicate, "predicate");
         return tuple -> tuple.test(predicate);
     }
 
     /** Returns a Predicate that tests the values of a {@link Tuple7}. */
-    static <T1, T2, T3, T4, T5, T6, T7> Predicate<Tuple7<T1, T2, T3, T4, T5, T6, T7>> testing(Tuple7.ValuesPredicate<T1, T2, T3, T4, T5, T6, T7> predicate) {
+    static <T1, T2, T3, T4, T5, T6, T7> Predicate<Tuple7<T1, T2, T3, T4, T5, T6, T7>> testing(Tuple7.ValuesPredicate<? super T1, ? super T2, ? super T3, ? super T4, ? super T5, ? super T6, ? super T7> predicate) {
         requireNonNull(predicate, "predicate");
         return tuple -> tuple.test(predicate);
     }
 
     /** Returns a Predicate that tests the values of a {@link Tuple8}. */
-    static <T1, T2, T3, T4, T5, T6, T7, T8> Predicate<Tuple8<T1, T2, T3, T4, T5, T6, T7, T8>> testing(Tuple8.ValuesPredicate<T1, T2, T3, T4, T5, T6, T7, T8> predicate) {
+    static <T1, T2, T3, T4, T5, T6, T7, T8> Predicate<Tuple8<T1, T2, T3, T4, T5, T6, T7, T8>> testing(Tuple8.ValuesPredicate<? super T1, ? super T2, ? super T3, ? super T4, ? super T5, ? super T6, ? super T7, ? super T8> predicate) {
         requireNonNull(predicate, "predicate");
         return tuple -> tuple.test(predicate);
     }
@@ -1218,43 +1218,43 @@ public sealed interface Tuple {
     // -------------------------------------------------------------------------
 
     /** Returns a Function that computes a new value from a {@link Tuple1} and appends it. */
-    static <T1, R> Function<Tuple1<T1>, Tuple2<T1, R>> appending(Tuple1.ValuesFunction<T1, R> function) {
+    static <T1, R> Function<Tuple1<T1>, Tuple2<T1, R>> appending(Tuple1.ValuesFunction<? super T1, ? extends R> function) {
         requireNonNull(function, "function");
         return tuple -> tuple.append(tuple.map(function));
     }
 
     /** Returns a Function that computes a new value from a {@link Tuple2} and appends it. */
-    static <T1, T2, R> Function<Tuple2<T1, T2>, Tuple3<T1, T2, R>> appending(Tuple2.ValuesFunction<T1, T2, R> function) {
+    static <T1, T2, R> Function<Tuple2<T1, T2>, Tuple3<T1, T2, R>> appending(Tuple2.ValuesFunction<? super T1, ? super T2, ? extends R> function) {
         requireNonNull(function, "function");
         return tuple -> tuple.append(tuple.map(function));
     }
 
     /** Returns a Function that computes a new value from a {@link Tuple3} and appends it. */
-    static <T1, T2, T3, R> Function<Tuple3<T1, T2, T3>, Tuple4<T1, T2, T3, R>> appending(Tuple3.ValuesFunction<T1, T2, T3, R> function) {
+    static <T1, T2, T3, R> Function<Tuple3<T1, T2, T3>, Tuple4<T1, T2, T3, R>> appending(Tuple3.ValuesFunction<? super T1, ? super T2, ? super T3, ? extends R> function) {
         requireNonNull(function, "function");
         return tuple -> tuple.append(tuple.map(function));
     }
 
     /** Returns a Function that computes a new value from a {@link Tuple4} and appends it. */
-    static <T1, T2, T3, T4, R> Function<Tuple4<T1, T2, T3, T4>, Tuple5<T1, T2, T3, T4, R>> appending(Tuple4.ValuesFunction<T1, T2, T3, T4, R> function) {
+    static <T1, T2, T3, T4, R> Function<Tuple4<T1, T2, T3, T4>, Tuple5<T1, T2, T3, T4, R>> appending(Tuple4.ValuesFunction<? super T1, ? super T2, ? super T3, ? super T4, ? extends R> function) {
         requireNonNull(function, "function");
         return tuple -> tuple.append(tuple.map(function));
     }
 
     /** Returns a Function that computes a new value from a {@link Tuple5} and appends it. */
-    static <T1, T2, T3, T4, T5, R> Function<Tuple5<T1, T2, T3, T4, T5>, Tuple6<T1, T2, T3, T4, T5, R>> appending(Tuple5.ValuesFunction<T1, T2, T3, T4, T5, R> function) {
+    static <T1, T2, T3, T4, T5, R> Function<Tuple5<T1, T2, T3, T4, T5>, Tuple6<T1, T2, T3, T4, T5, R>> appending(Tuple5.ValuesFunction<? super T1, ? super T2, ? super T3, ? super T4, ? super T5, ? extends R> function) {
         requireNonNull(function, "function");
         return tuple -> tuple.append(tuple.map(function));
     }
 
     /** Returns a Function that computes a new value from a {@link Tuple6} and appends it. */
-    static <T1, T2, T3, T4, T5, T6, R> Function<Tuple6<T1, T2, T3, T4, T5, T6>, Tuple7<T1, T2, T3, T4, T5, T6, R>> appending(Tuple6.ValuesFunction<T1, T2, T3, T4, T5, T6, R> function) {
+    static <T1, T2, T3, T4, T5, T6, R> Function<Tuple6<T1, T2, T3, T4, T5, T6>, Tuple7<T1, T2, T3, T4, T5, T6, R>> appending(Tuple6.ValuesFunction<? super T1, ? super T2, ? super T3, ? super T4, ? super T5, ? super T6, ? extends R> function) {
         requireNonNull(function, "function");
         return tuple -> tuple.append(tuple.map(function));
     }
 
     /** Returns a Function that computes a new value from a {@link Tuple7} and appends it. */
-    static <T1, T2, T3, T4, T5, T6, T7, R> Function<Tuple7<T1, T2, T3, T4, T5, T6, T7>, Tuple8<T1, T2, T3, T4, T5, T6, T7, R>> appending(Tuple7.ValuesFunction<T1, T2, T3, T4, T5, T6, T7, R> function) {
+    static <T1, T2, T3, T4, T5, T6, T7, R> Function<Tuple7<T1, T2, T3, T4, T5, T6, T7>, Tuple8<T1, T2, T3, T4, T5, T6, T7, R>> appending(Tuple7.ValuesFunction<? super T1, ? super T2, ? super T3, ? super T4, ? super T5, ? super T6, ? super T7, ? extends R> function) {
         requireNonNull(function, "function");
         return tuple -> tuple.append(tuple.map(function));
     }
@@ -1314,7 +1314,7 @@ public sealed interface Tuple {
 
     /**
      * Lazily pairs each element of {@code stream} with its 0-based index.
-     * Closing the resulting stream closes the input stream.
+     * The returned stream is sequential. Closing it closes the input stream.
      *
      * @param <T>    the element type
      * @param stream the input stream
@@ -1410,11 +1410,13 @@ public sealed interface Tuple {
 
     /**
      * Lazily zips two streams into a Stream of {@link Tuple2}, stopping when either stream ends.
-     * Closing the resulting stream closes both input streams.
+     * The returned stream is sequential. Closing it closes both input streams.
      */
     static <T1, T2> Stream<Tuple2<T1, T2>> zip(Stream<? extends T1> s1, Stream<? extends T2> s2) {
-        Spliterator<? extends T1> sp1 = requireNonNull(s1, "s1").spliterator();
-        Spliterator<? extends T2> sp2 = requireNonNull(s2, "s2").spliterator();
+        requireNonNull(s1, "s1");
+        requireNonNull(s2, "s2");
+        Spliterator<? extends T1> sp1 = s1.spliterator();
+        Spliterator<? extends T2> sp2 = s2.spliterator();
         int characteristics = (sp1.characteristics() & sp2.characteristics()
                 & ~(Spliterator.DISTINCT | Spliterator.SORTED)) | Spliterator.NONNULL;
         Iterator<T1> it1 = Spliterators.iterator(sp1);
@@ -1435,15 +1437,18 @@ public sealed interface Tuple {
 
     /**
      * Lazily zips three streams into a Stream of {@link Tuple3}, stopping when any stream ends.
-     * Closing the resulting stream closes all three input streams.
+     * The returned stream is sequential. Closing it closes all three input streams.
      */
     static <T1, T2, T3> Stream<Tuple3<T1, T2, T3>> zip(
             Stream<? extends T1> s1,
             Stream<? extends T2> s2,
             Stream<? extends T3> s3) {
-        Spliterator<? extends T1> sp1 = requireNonNull(s1, "s1").spliterator();
-        Spliterator<? extends T2> sp2 = requireNonNull(s2, "s2").spliterator();
-        Spliterator<? extends T3> sp3 = requireNonNull(s3, "s3").spliterator();
+        requireNonNull(s1, "s1");
+        requireNonNull(s2, "s2");
+        requireNonNull(s3, "s3");
+        Spliterator<? extends T1> sp1 = s1.spliterator();
+        Spliterator<? extends T2> sp2 = s2.spliterator();
+        Spliterator<? extends T3> sp3 = s3.spliterator();
         int characteristics = (sp1.characteristics() & sp2.characteristics() & sp3.characteristics()
                 & ~(Spliterator.DISTINCT | Spliterator.SORTED)) | Spliterator.NONNULL;
         Iterator<T1> it1 = Spliterators.iterator(sp1);

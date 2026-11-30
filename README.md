@@ -16,7 +16,7 @@ A lightweight, zero-dependency, Stream-friendly Tuple library for **Java 17+**.
 
 1. **Ephemeral, local data only**: Tuples are intended strictly for transient intermediate transformations inside methods and Stream pipelines. For anything long-lived, domain-meaningful, or crossing method boundaries, materialize into a Java `record` (e.g., via `Tuple.mapping(MyRecord::new)`).
 
-2. **Single entry point (`Tuple`)**: Import and reference only `Tuple`. Concrete types (`Tuple1`–`Tuple8`) are nested `record`s inside `public sealed interface Tuple` and are meant to stay out of sight via `var`, lambda type inference, and `Tuple::...` method references.
+2. **Single entry point (`Tuple`)**: Import and reference only `Tuple`. Concrete types (`Tuple1`–`Tuple8`) are nested `record`s inside `public sealed interface Tuple` and are meant to stay out of sight via `var`, lambda type inference, and `Tuple::...` method references. *(If you ever need to write a concrete type explicitly—for instance, in a private helper signature or Java 21+ pattern matching—it is referenced as `Tuple.Tuple2<A, B>`.)*
 
 ---
 

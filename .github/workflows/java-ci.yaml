@@ -21,3 +21,6 @@ jobs:
           cache: 'maven'
       - name: Build and verify with Maven
         run: mvn --batch-mode clean verify --file pom.xml
+      - name: Run mutation tests (PIT)
+        if: matrix.java == '17'
+        run: mvn --batch-mode org.pitest:pitest-maven:mutationCoverage --file pom.xml

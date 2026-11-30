@@ -15,18 +15,21 @@
 /**
  * A lightweight, zero-dependency, Stream-friendly Tuple library for Java 17+.
  *
- * <h2>Design Principles</h2>
- * <ul>
- *   <li><strong>Single entry point ({@link com.andrebreves.tuple.Tuple})</strong>:
- *       Import and reference only {@code Tuple}. Concrete {@code Tuple1}–{@code Tuple8}
- *       types are nested {@code record}s intended to remain out of sight through {@code var},
- *       lambda type inference, and {@code Tuple::...} method references.</li>
+ * <h2>Design Philosophy</h2>
+ * <ol>
  *   <li><strong>Ephemeral, local data only</strong>:
- *       Tuples are meant for transient intermediate transformations inside methods and
- *       {@link java.util.stream.Stream} pipelines. For durable or domain-meaningful data,
- *       materialize into a Java {@code record} (e.g., via {@code Tuple.mapping(MyRecord::new)}
- *       or {@code tuple.map(MyRecord::new)}).</li>
- * </ul>
+ *       Tuples are intended strictly for transient intermediate transformations inside methods and
+ *       {@link java.util.stream.Stream} pipelines. For anything long-lived, domain-meaningful, or
+ *       crossing method boundaries, materialize into a Java {@code record} (e.g., via
+ *       {@code Tuple.mapping(MyRecord::new)} or {@code tuple.map(MyRecord::new)}).</li>
+ *   <li><strong>Single entry point ({@link com.andrebreves.tuple.Tuple})</strong>:
+ *       Import and reference only {@code Tuple}. Concrete types ({@code Tuple1}–{@code Tuple8})
+ *       are nested {@code record}s inside {@code public sealed interface Tuple} and are meant to
+ *       stay out of sight via {@code var}, lambda type inference, and {@code Tuple::...} method
+ *       references. <em>(If you ever need to write a concrete type explicitly—for instance, in a
+ *       private helper signature or Java 21+ pattern matching—it is referenced as
+ *       {@code Tuple.Tuple2<A, B>}.)</em></li>
+ * </ol>
  *
  * <h2>Example</h2>
  * <pre>{@code
